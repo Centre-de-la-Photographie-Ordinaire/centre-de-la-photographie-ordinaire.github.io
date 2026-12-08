@@ -1,4 +1,4 @@
-name: regenerate collection from SFTP
+name: regenerate collection from FTP
 
 # Régénère la page /collection/ depuis le dépôt SFTP du Centre.
 #
