@@ -2,8 +2,11 @@
 <main class="main">
   <h2>expositions à venir</h2>
   <div class="agenda-list">
-  {{- range site.Data.agenda.expositions_a_venir }}
-    {{ partial "agenda-item.html" (dict "kind" "exposition" "item" .) }}
+  {{- /* Une entrée = un fichier de content/agenda/ (cpo-yt5/v3i). On filtre par
+         section et on trie sur « ordre » : l'ordre de l'agenda est éditorial et
+         n'est ni alphabétique ni déductible. */ -}}
+  {{- range sort (where .Pages "Params.section" "expositions_a_venir") "Params.ordre" "asc" }}
+    {{ partial "agenda-item.html" (dict "kind" "exposition" "item" .Params) }}
   {{- end }}
   </div>
   <h2>ateliers et stages</h2>
@@ -11,8 +14,8 @@
   {{- with site.Data.agenda.ateliers_et_stages_note }}
   <p class="provisoire">{{ . }}</p>
   {{- end }}
-  {{- range site.Data.agenda.ateliers_et_stages }}
-    {{ partial "agenda-item.html" (dict "kind" "atelier" "item" .) }}
+  {{- range sort (where .Pages "Params.section" "ateliers") "Params.ordre" "asc" }}
+    {{ partial "agenda-item.html" (dict "kind" "atelier" "item" .Params) }}
   {{- end }}
   </div>
   {{ partial "dialog-script.html" . }}

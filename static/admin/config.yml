@@ -148,99 +148,128 @@ collections:
               Exemple : « Dommage !<br>Centre d'art et de photographie, Lectoure ».
 
   # -------------------------------------------------------------------------
-  # Agenda — deux listes dans data/agenda.json, rendues par
-  # layouts/agenda/single.html + layouts/partials/agenda-item.html.
-  # Les affiches (600/1000 px) et les PDF ne s'éditent PAS ici : ils sont
-  # produits par tools/build-agenda.sh, seule source des visuels d'agenda.
+  # Agenda — UN item = UN fichier de content/agenda/ (cpo-yt5/v3i/v8t).
+  # Rendu par layouts/agenda/list.html + layouts/partials/agenda-item.html.
+  #
+  # Les deux sections (expositions à venir / ateliers) sont deux valeurs du
+  # champ « section » : déplacer un item d'une section à l'autre se fait en
+  # changeant ce champ, sans le supprimer ni le recréer.
+  #
+  # CE QUI RESTE HORS CMS, VOLONTAIREMENT :
+  #  - les affiches 600/1000 px (images/agenda/<slug>-600|1000.jpg) et les PDF
+  #    (documents/agenda/<slug>.pdf) sont produits par tools/build-agenda.sh ;
+  #  - le champ « slug » est en lecture seule : il sert à la fois de nom
+  #    d'affiche, de nom de PDF et d'ancre de panneau (#agenda-panneau-<slug>).
+  #    Le renommer casserait les trois.
   # -------------------------------------------------------------------------
   - name: agenda
     label: Agenda
+    label_singular: Élément d'agenda
+    folder: /content/agenda
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    preview_path: agenda
+    summary: "{{section}} · {{titre}}"
+    fields:
+      - name: title
+        label: Titre (identifiant)
+        widget: string
+        hint: Le titre tel qu'il s'affiche. Sert aussi d'identifiant dans le CMS.
+      - name: section
+        label: Section
+        widget: select
+        options:
+          - { label: Expositions à venir, value: expositions_a_venir }
+          - { label: Ateliers et stages, value: ateliers }
+        hint: >-
+          Choisit la rubrique de la page /agenda/. Changer cette valeur déplace
+          l'élément d'une rubrique à l'autre.
+      - name: ordre
+        label: Ordre dans la section
+        widget: number
+        value_type: int
+        required: false
+        hint: >-
+          Position dans la page publique (0 = première). L'ordre est éditorial
+          et n'est pas déductible des dates : il est donc explicite.
+      - name: slug
+        label: Identifiant technique
+        widget: string
+        readonly: true
+        pattern: ['^[a-z0-9-]+$', 'minuscules, chiffres et tirets uniquement']
+        hint: >-
+          NE PAS MODIFIER. Sert de nom d'affiche (images/agenda/<slug>-600.jpg
+          et -1000.jpg), de nom de PDF (documents/agenda/<slug>.pdf) et d'ancre
+          de panneau. Le changer casse les trois à la fois.
+      - name: titre
+        label: Titre affiché
+        widget: string
+      - name: periode
+        label: Période (expositions à venir)
+        widget: string
+        required: false
+        hint: >-
+          Texte libre, ex. « Du 25 septembre au 14 Novembre 2026 ». Surtout pas
+          une date : les libellés ne sont pas normalisés. Vide pour un atelier.
+      - name: meta
+        label: Précision (ateliers et stages)
+        widget: string
+        required: false
+        hint: >-
+          Durée, tarif, niveau, ex. « 2h30 / 50€ · noir & blanc ». Vide pour une
+          exposition à venir.
+      - name: image
+        label: Visuel (ateliers et stages)
+        widget: string
+        required: false
+        hint: >-
+          Chemin public commençant par /images, ex. « /images/front.webp ».
+          Vide pour les expositions à venir : leur affiche est déduite du slug.
+      - name: alt
+        label: Texte alternatif
+        widget: string
+        hint: Décrit l'image ou l'affiche pour les lecteurs d'écran.
+      - name: pdf
+        label: Nom du PDF de l'affiche
+        widget: string
+        required: false
+        hint: >-
+          Nom de fichier seul, ex. « cest-une-femme.pdf » (rangé dans
+          documents/agenda/). Laisser vide pour masquer le lien.
+      - name: texte
+        label: Texte du panneau
+        widget: list
+        field: { name: paragraphe, label: Paragraphe, widget: text }
+        hint: Un paragraphe par entrée.
+      - name: contact
+        label: Ligne de contact (facultatif)
+        widget: text
+        required: false
+        hint: >-
+          Affichée sous la description, en petit. Lien téléphone :
+          <a href="tel:+33626822334">06 26 82 23 34</a>.
+
+  # -------------------------------------------------------------------------
+  # Agenda · note de section — le texte « visuels provisoires » au-dessus de la
+  # rubrique ateliers. Rangée dans data/agenda.json, qui ne contient plus que
+  # cette note depuis que les items sont des fichiers (cpo-v8t).
+  # -------------------------------------------------------------------------
+  - name: agenda_note
+    label: Agenda · note de section
     files:
-      - name: agenda
-        label: Agenda (expositions à venir et ateliers)
+      - name: agenda_note
+        label: Note au-dessus des ateliers
         file: /data/agenda.json
         format: json
         fields:
-          - name: expositions_a_venir
-            label: Expositions à venir
-            label_singular: Exposition à venir
-            widget: list
-            summary: "{{fields.titre}} — {{fields.periode}}"
-            fields:
-              - name: slug
-                label: Identifiant
-                widget: string
-                hint: >-
-                  Sert de nom de fichier d'affiche (images/agenda/<slug>-600.jpg
-                  et -1000.jpg) et d'ancre de panneau (#agenda-panneau-<slug>).
-                  NE PAS CHANGER sans renommer les fichiers, sinon l'affiche et
-                  le PDF disparaissent de la page.
-                pattern: ['^[a-z0-9-]+$', 'minuscules, chiffres et tirets uniquement']
-              - name: titre
-                label: Titre
-                widget: string
-              - name: periode
-                label: Période
-                widget: string
-                hint: >-
-                  Texte libre : « Du 25 septembre au 14 Novembre 2026 ». Surtout
-                  pas une date : les libellés ne sont pas normalisés.
-              - name: alt
-                label: Texte alternatif de l'affiche
-                widget: string
-                hint: Décrit l'affiche pour les lecteurs d'écran.
-              - name: pdf
-                label: Nom du PDF de l'affiche
-                widget: string
-                required: false
-                hint: >-
-                  Nom de fichier seul, ex. « cest-une-femme.pdf » (dans
-                  documents/agenda/). Laisser vide pour masquer le lien.
-              - name: texte
-                label: Texte du panneau
-                widget: list
-                field: { name: paragraphe, label: Paragraphe, widget: text }
-                hint: Un paragraphe par entrée.
           - name: ateliers_et_stages_note
             label: Note au-dessus des ateliers
             widget: string
             required: false
-            hint: « visuels provisoires pour les ateliers. » tant que les visuels ne sont pas définitifs.
-          - name: ateliers_et_stages
-            label: Ateliers et stages
-            label_singular: Atelier ou stage
-            widget: list
-            summary: "{{fields.titre}} — {{fields.meta}}"
-            fields:
-              - name: titre
-                label: Titre
-                widget: string
-              - name: meta
-                label: Précision (durée, tarif)
-                widget: string
-                hint: Ex. « 2h30 / 50€ · noir & blanc ».
-              - name: image
-                label: Visuel
-                widget: string
-                hint: >-
-                  Chemin d'une image déjà dans static/, ex. « images/front.webp ».
-                  Le CMS n'envoie pas l'image : les visuels d'ateliers sont
-                  provisoires et produits hors CMS.
-              - name: alt
-                label: Texte alternatif du visuel
-                widget: string
-              - name: texte
-                label: Description
-                widget: list
-                field: { name: paragraphe, label: Paragraphe, widget: text }
-                hint: >-
-                  Un paragraphe par entrée. Le gras s'écrit <strong>…</strong> et
-                  est conservé tel quel.
-              - name: contact
-                label: Ligne de contact (facultatif)
-                widget: text
-                required: false
-                hint: >-
+            hint: >-
+              « visuels provisoires pour les ateliers. » tant que les visuels ne
+              sont pas définitifs.
                   Affichée sous la description, en petit. Lien téléphone :
                   <a href="tel:+33626822334">06 26 82 23 34</a>.
 
