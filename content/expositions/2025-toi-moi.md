@@ -4,5 +4,5 @@ nom: "TOI & MOI"
 annee: "2025"
 ordre: 20
 lieu: "Coopérative le Bouche à Oreille, Simorre"
-image: "images/expositions/2025-toi-et-moi-bouche-a-oreille.jpg"
+image: "expositions/2025-toi-et-moi-bouche-a-oreille.jpg"
 ---

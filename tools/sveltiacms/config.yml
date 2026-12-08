@@ -101,7 +101,10 @@ collections:
         label: Visuel
         widget: image
         required: false
-        hint: Sans visuel, aucun cadre n'est affiché (comportement voulu).
+        hint: >-
+          Chemin RELATIF au dossier des médias (/static/images), donc
+          « expositions/xxxx.jpg » et non « images/expositions/xxxx.jpg ».
+          Sans visuel, aucun cadre n'est affiché (comportement voulu).
       - name: body
         label: Texte de la page (facultatif)
         widget: markdown

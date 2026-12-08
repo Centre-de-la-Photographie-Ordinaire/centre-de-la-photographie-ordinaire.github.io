@@ -13,10 +13,11 @@
     {{/* corps Markdown facultatif : le client peut ajouter un texte par exposition */}}
     {{ with .Content }}<div class="expo-single-texte">{{ . }}</div>{{ end }}
 
-    {{/* pas de visuel : on n'émet aucun cadre (même règle que la liste) */}}
+    {{/* pas de visuel : on n'émet aucun cadre (même règle que la liste).
+         Chemin relatif à media_folder (/static/images) : préfixe ajouté ici. */}}
     {{ with .Params.image }}
     <div class="expo-single-visuel">
-      <img src="{{ relURL . }}" alt="{{ $nom }}" loading="lazy">
+      <img src="{{ printf "images/%s" . | relURL }}" alt="{{ $nom }}" loading="lazy">
     </div>
     {{ end }}
 

@@ -35,10 +35,12 @@
             <span class="expo-meta">{{ .Params.annee }} · {{ .Params.lieu }}</span>
           </summary>
           {{/* pas de visuel : on n'émet pas .expo-visuel du tout — sinon le
-               <details> ouvrirait un cadre vide. */}}
+               <details> ouvrirait un cadre vide.
+               Le chemin est stocké RELATIF à media_folder (/static/images),
+               comme l'exige Sveltia : on rajoute le préfixe ici (cpo-…). */}}
           {{ with .Params.image }}
           <div class="expo-visuel">
-            <img src="{{ relURL . }}" alt="{{ $nom }}" loading="lazy">
+            <img src="{{ printf "images/%s" . | relURL }}" alt="{{ $nom }}" loading="lazy">
           </div>
           {{ end }}
         </details>
