@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}Centre de la photographie ordinaire</title>
+  <title>{{ if eq .Kind "404" }}page introuvable · {{ else if not .IsHome }}{{ .Title }} · {{ end }}Centre de la photographie ordinaire</title>
   <meta name="description" content="Centre de la photographie ordinaire : la collection « le commun des mortels », 3 000 000 de photographies de famille, 400 thèmes." />
   <!-- favicon = le signe du logo (carré jaune, cercle anthracite), cf. charte graphique -->
   <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}" />

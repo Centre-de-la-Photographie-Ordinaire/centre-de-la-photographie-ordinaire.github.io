@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{/* Page 404. Servie par GitHub Pages pour toute URL inconnue, avec le code 404
+     (le fichier ne change que le corps, pas le statut).
+     Charte du Centre : fond anthracite, texte chamois, accent jaune.
+     Le retour à l'accueil est un LIEN, pas une redirection automatique : une
+     meta refresh depuis une 404 casse le bouton Retour et se lit mal. */}}
+{{/* .Title : sans lui, Hugo affiche « 404 Page not found » (anglais) dans le
+     titre du document et dans l'en-tête du site (baseof affiche .Title). */}}
+<main class="main erreur-404">
+  <p class="erreur-404-code" aria-hidden="true">404</p>
+
+  <h1 class="erreur-404-titre">cette page n’existe pas</h1>
+
+  <p class="erreur-404-texte">
+    L’adresse demandée ne correspond à aucune page du
+    Centre de la photographie ordinaire. Elle a peut-être changé d’adresse,
+    ou n’a jamais existé.
+  </p>
+
+  <p class="erreur-404-retour">
+    <a href="{{ "/" | relURL }}">revenir à l’accueil</a>
+    <span class="erreur-404-sep" aria-hidden="true">·</span>
+    <a href="{{ "objet/" | relURL }}">voir la collection</a>
+    <span class="erreur-404-sep" aria-hidden="true">·</span>
+    <a href="{{ "agenda/" | relURL }}">l’agenda</a>
+  </p>
+</main>
+{{ end }}

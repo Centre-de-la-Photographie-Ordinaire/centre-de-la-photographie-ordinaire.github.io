@@ -1554,3 +1554,57 @@ body {
   .parutions-input { flex: 1 1 100%; }
   .parutions-envoyer { flex: 1 1 auto; }
 }
+
+/* ---------------------------------------------------------------------------
+   page 404 (layouts/404.html) — servie par GitHub Pages sur toute URL inconnue.
+   Charte : fond anthracite, texte chamois, accent jaune. Le « 404 » est
+   décoratif (aria-hidden) : c'est le titre qui porte le sens.
+--------------------------------------------------------------------------- */
+.erreur-404 {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 10vh, 7rem) 1.25rem clamp(4rem, 12vh, 8rem);
+  text-align: center;
+}
+.erreur-404-code {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-titre);
+  font-size: clamp(4rem, 18vw, 9rem);
+  line-height: 0.85;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.erreur-404-titre {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-titre);
+  font-size: clamp(1.4rem, 4.5vw, 2.1rem);
+  font-weight: normal;
+  color: var(--ink);
+}
+.erreur-404-texte {
+  margin: 0 auto 2.25rem;
+  max-width: 34rem;
+  font-family: var(--font-corps);
+  line-height: 1.6;
+  color: var(--dim);
+}
+.erreur-404-retour {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  justify-content: center;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--font-titre);
+}
+.erreur-404-retour a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.15em;
+}
+.erreur-404-retour a:hover,
+.erreur-404-retour a:focus-visible {
+  color: var(--accent);
+}
+.erreur-404-sep { color: var(--dim); }

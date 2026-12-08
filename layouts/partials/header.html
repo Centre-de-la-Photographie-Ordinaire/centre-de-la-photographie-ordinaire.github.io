@@ -14,7 +14,7 @@
     {{/* sur « objet », le titre affiché est celui du site (« Centre » avec la
          majuscule, relecture client 2026-11-09). Le nom de la collection
          « le commun des mortels » n'y figure plus (demande client 2026-11-10). */}}
-    <p class="site-titre">{{ if eq .RelPermalink (relURL "objet/") }}<span class="site-titre-nom">Centre de la photographie ordinaire</span>{{ else }}{{ .Title }}{{ end }}</p>
+    <p class="site-titre">{{ if eq .Kind "404" }}page introuvable{{ else if eq .RelPermalink (relURL "objet/") }}<span class="site-titre-nom">Centre de la photographie ordinaire</span>{{ else }}{{ .Title }}{{ end }}</p>
   </div>
   <div class="menu-wrap">
     <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
