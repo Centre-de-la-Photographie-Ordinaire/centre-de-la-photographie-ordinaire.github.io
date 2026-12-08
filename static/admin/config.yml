@@ -42,6 +42,11 @@ output:
     indent_size: 2
     indent_sequences: true
     quote: double
+  json:
+    indent_style: space
+    indent_size: 1        # data/agenda.json est écrit avec 1 espace ; garder la
+                          # même valeur évite de réécrire le fichier entier au
+                          # moindre changement (mesuré : 108 lignes pour un mot).
   omit_empty_optional_fields: true
 
 collections:
@@ -94,29 +99,101 @@ collections:
             hint: Sans visuel, aucun cadre n'est affiché (comportement voulu).
 
   # -------------------------------------------------------------------------
-  # Agenda — pour l'instant en LECTURE SEULE. Le contenu est du HTML brut avec
-  # des panneaux <dialog> dupliqués : non modélisable. À ouvrir après cpo-092
-  # (sortir les données vers data/agenda.json + gabarit Hugo).
+  # Agenda — deux listes dans data/agenda.json, rendues par
+  # layouts/agenda/single.html + layouts/partials/agenda-item.html.
+  # Les affiches (600/1000 px) et les PDF ne s'éditent PAS ici : ils sont
+  # produits par tools/build-agenda.sh, seule source des visuels d'agenda.
   # -------------------------------------------------------------------------
   - name: agenda
-    label: Agenda (lecture seule pour l'instant)
+    label: Agenda
     files:
       - name: agenda
-        label: Page agenda
-        file: /content/agenda/index.md
-        # readonly tant que cpo-092 n'est pas fait : éditer ce HTML casserait
-        # les panneaux, les srcset et les ancres #agenda-panneau-<slug>.
+        label: Agenda (expositions à venir et ateliers)
+        file: /data/agenda.json
+        format: json
         fields:
-          - name: title
-            label: Titre
+          - name: expositions_a_venir
+            label: Expositions à venir
+            label_singular: Exposition à venir
+            widget: list
+            summary: "{{fields.titre}} — {{fields.periode}}"
+            fields:
+              - name: slug
+                label: Identifiant
+                widget: string
+                hint: >-
+                  Sert de nom de fichier d'affiche (images/agenda/<slug>-600.jpg
+                  et -1000.jpg) et d'ancre de panneau (#agenda-panneau-<slug>).
+                  NE PAS CHANGER sans renommer les fichiers, sinon l'affiche et
+                  le PDF disparaissent de la page.
+                pattern: ['^[a-z0-9-]+$', 'minuscules, chiffres et tirets uniquement']
+              - name: titre
+                label: Titre
+                widget: string
+              - name: periode
+                label: Période
+                widget: string
+                hint: >-
+                  Texte libre : « Du 25 septembre au 14 Novembre 2026 ». Surtout
+                  pas une date : les libellés ne sont pas normalisés.
+              - name: alt
+                label: Texte alternatif de l'affiche
+                widget: string
+                hint: Décrit l'affiche pour les lecteurs d'écran.
+              - name: pdf
+                label: Nom du PDF de l'affiche
+                widget: string
+                required: false
+                hint: >-
+                  Nom de fichier seul, ex. « cest-une-femme.pdf » (dans
+                  documents/agenda/). Laisser vide pour masquer le lien.
+              - name: texte
+                label: Texte du panneau
+                widget: list
+                field: { name: paragraphe, label: Paragraphe, widget: text }
+                hint: Un paragraphe par entrée.
+          - name: ateliers_et_stages_note
+            label: Note au-dessus des ateliers
             widget: string
-          - name: body
-            label: Contenu (HTML — non éditable ici)
-            widget: markdown
-            readonly: true
-            hint: >-
-              Sera remplacé par une saisie de liste quand cpo-092 aura sorti
-              les données vers data/agenda.json.
+            required: false
+            hint: « visuels provisoires pour les ateliers. » tant que les visuels ne sont pas définitifs.
+          - name: ateliers_et_stages
+            label: Ateliers et stages
+            label_singular: Atelier ou stage
+            widget: list
+            summary: "{{fields.titre}} — {{fields.meta}}"
+            fields:
+              - name: titre
+                label: Titre
+                widget: string
+              - name: meta
+                label: Précision (durée, tarif)
+                widget: string
+                hint: Ex. « 2h30 / 50€ · noir & blanc ».
+              - name: image
+                label: Visuel
+                widget: string
+                hint: >-
+                  Chemin d'une image déjà dans static/, ex. « images/front.webp ».
+                  Le CMS n'envoie pas l'image : les visuels d'ateliers sont
+                  provisoires et produits hors CMS.
+              - name: alt
+                label: Texte alternatif du visuel
+                widget: string
+              - name: texte
+                label: Description
+                widget: list
+                field: { name: paragraphe, label: Paragraphe, widget: text }
+                hint: >-
+                  Un paragraphe par entrée. Le gras s'écrit <strong>…</strong> et
+                  est conservé tel quel.
+              - name: contact
+                label: Ligne de contact (facultatif)
+                widget: text
+                required: false
+                hint: >-
+                  Affichée sous la description, en petit. Lien téléphone :
+                  <a href="tel:+33626822334">06 26 82 23 34</a>.
 
 # Collections volontairement ABSENTES (voir cpo-a83) :
 #  - collection  : générée par tools/import-collection.py (3 779 fichiers)

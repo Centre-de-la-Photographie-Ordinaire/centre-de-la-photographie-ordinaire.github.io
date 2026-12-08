@@ -1,0 +1,46 @@
+{{ define "main" }}
+<main class="main">
+  <h2>expositions à venir</h2>
+  <div class="agenda-list">
+  {{- range site.Data.agenda.expositions_a_venir }}
+    {{ partial "agenda-item.html" (dict "kind" "exposition" "item" .) }}
+  {{- end }}
+  </div>
+  <h2>ateliers et stages</h2>
+  <div class="agenda-list">
+  {{- with site.Data.agenda.ateliers_et_stages_note }}
+  <p class="provisoire">{{ . }}</p>
+  {{- end }}
+  {{- range site.Data.agenda.ateliers_et_stages }}
+    {{ partial "agenda-item.html" (dict "kind" "atelier" "item" .) }}
+  {{- end }}
+  </div>
+  {{ partial "dialog-script.html" . }}
+<script>
+/* agenda — les vignettes d'une même section sont mises côte à côte dans une
+   rangée (.agenda-row). Le HTML source reste une suite d'items (les ateliers
+   sont des <details>, les expositions des vignettes-déclencheurs .agenda-item)
+   suivie des <dialog> de leurs panneaux : Markdown ne tient pas un <div> qui
+   enveloppe des blocs, donc on groupe ici, dans l'ordre. Les panneaux de
+   chaque item voyagent avec lui (un modal n'a pas besoin d'être dans la
+   rangée, mais il garde ainsi l'ordre du document). */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.agenda-list'), function (liste) {
+    var rangee = null;
+    Array.prototype.slice.call(liste.children).forEach(function (el) {
+      if (el.tagName === 'H2' || el.tagName === 'H3') { rangee = null; return; }
+      if (!el.matches('.agenda-item')) return;
+      if (!rangee) {
+        rangee = document.createElement('div');
+        rangee.className = 'agenda-row';
+        liste.insertBefore(rangee, el);
+      }
+      rangee.appendChild(el);
+      var next = rangee.nextElementSibling;
+      while (next && next.tagName === 'DIALOG') { rangee.appendChild(next); next = rangee.nextElementSibling; }
+    });
+  });
+})();
+</script>
+</main>
+{{ end }}

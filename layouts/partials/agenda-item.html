@@ -1,0 +1,77 @@
+{{/*
+  agenda-item.html — émet UN item de l'agenda à partir des données
+  (data/agenda.json), dans le balisage exact utilisé par /agenda/ : plus de
+  duplication du slug, de l'ancre du panneau, du srcset ni des dimensions.
+
+  Deux formes, selon le type d'item :
+   - exposition : vignette-déclencheur (bouton) + panneau <dialog> à part ;
+   - atelier    : <details> dépliant, contenu inline.
+
+  Les couples 600/1000 px sont produits par tools/build-agenda.sh. Les
+  dimensions sont lues sur le fichier (au lieu d'être codées en dur), pour
+  l'anti-CLS : une affiche portrait n'a pas le même ratio qu'une paysage.
+*/}}
+{{- $item := .item -}}
+{{- $kind := .kind -}}
+{{- $rel := relURL "" -}}
+
+{{- if eq $kind "exposition" -}}
+{{- $slug := $item.slug -}}
+{{- $vignette := printf "images/agenda/%s-600.jpg" $slug -}}
+{{- $affiche  := printf "images/agenda/%s-1000.jpg" $slug -}}
+{{- $dimV := partial "img-dims.html" $vignette -}}
+{{- $dimA := partial "img-dims.html" $affiche -}}
+{{- $id := printf "agenda-panneau-%s" $slug -}}
+<div class="agenda-item" data-slug="{{ $slug }}">
+  <button type="button" class="agenda-declencheur" data-dialog="{{ $id }}" aria-expanded="false" aria-controls="{{ $id }}" aria-label="voir l’affiche et le détail de « {{ $item.titre }} »">
+    <span class="agenda-image-frame">
+      <img src="{{ $vignette | relURL }}" srcset="{{ $vignette | relURL }} 600w, {{ $affiche | relURL }} 1000w" sizes="160px"
+           alt="{{ $item.alt }}" width="{{ $dimV.w }}" height="{{ $dimV.h }}" loading="lazy" />
+    </span>
+    <span class="agenda-info">
+      <span class="agenda-titre">{{ $item.titre }}</span>
+      <span class="agenda-meta">{{ $item.periode }}</span>
+    </span>
+  </button>
+</div>
+
+<dialog class="objet-dialog agenda-dialog" id="{{ $id }}" aria-labelledby="{{ $id }}-titre">
+  <div class="objet-dialog-entete">
+    <h2 class="objet-dialog-titre" id="{{ $id }}-titre">{{ $item.titre }}</h2>
+    <button type="button" class="objet-dialog-fermer" data-dialog-close aria-label="Fermer">&times;</button>
+  </div>
+  <div class="objet-dialog-corps">
+    <p class="agenda-dialog-periode">{{ $item.periode }}</p>
+    <img class="agenda-dialog-affiche" src="{{ $affiche | relURL }}" alt="{{ $item.alt }}" width="{{ $dimA.w }}" height="{{ $dimA.h }}" loading="lazy" />
+    {{- with $item.pdf }}
+    <p class="agenda-dialog-telecharger"><a href="{{ printf "documents/agenda/%s" . | relURL }}" download>télécharger l’affiche (PDF)&nbsp;↓</a></p>
+    {{- end }}
+    {{- range $item.texte }}
+    <p>{{ . | safeHTML }}</p>
+    {{- end }}
+  </div>
+</dialog>
+
+{{- else -}}
+<details class="agenda-item">
+  <summary>
+    <div class="agenda-summary">
+      <div class="agenda-image-frame">
+        <img src="{{ $item.image | relURL }}" alt="{{ $item.alt }}" loading="lazy" />
+      </div>
+      <div class="agenda-info">
+        <span class="agenda-titre">{{ $item.titre }}</span>
+        <span class="agenda-meta">{{ $item.meta }}</span>
+      </div>
+    </div>
+  </summary>
+  <div class="agenda-contenu">
+    {{- range $item.texte }}
+    <p>{{ . | safeHTML }}</p>
+    {{- end }}
+    {{- with $item.contact }}
+    <p class="agenda-contact">{{ . | safeHTML }}</p>
+    {{- end }}
+  </div>
+</details>
+{{- end -}}

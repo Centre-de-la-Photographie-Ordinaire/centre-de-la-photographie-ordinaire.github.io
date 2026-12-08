@@ -1,0 +1,16 @@
+{{/*
+  img-dims.html — renvoie les dimensions réelles d'une image de static/
+  (dict "w" "h"), pour les attributs width/height (anti-CLS).
+
+  Les affiches d'agenda et les visuels sont des fichiers de static/, pas des
+  ressources Hugo : on les ouvre sur disque. Si le fichier manque, on renvoie
+  des dimensions vides plutôt que d'échouer le build — le rendu reste correct,
+  seule l'anti-CLS est perdue pour cette image.
+*/}}
+{{- $p := printf "static/%s" . -}}
+{{- $d := dict "w" "" "h" "" -}}
+{{- if fileExists $p -}}
+  {{- $img := imageConfig $p -}}
+  {{- $d = dict "w" $img.Width "h" $img.Height -}}
+{{- end -}}
+{{- return $d -}}
