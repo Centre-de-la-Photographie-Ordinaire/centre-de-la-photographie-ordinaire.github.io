@@ -4,7 +4,7 @@ section: "ateliers"
 ordre: 4
 titre: "Photo — Laboratoire Argentique"
 meta: "3h / 80€ · noir & blanc"
-image: "images/front.webp"
+image: "/images/front.webp"
 alt: "Laboratoire argentique"
 texte:
   - "Découvrez la magie du laboratoire argentique : voir apparaître l'image de votre photo dans les bains sous lumières rouges inactiniques et repartir avec un tirage papier."

@@ -221,11 +221,12 @@ collections:
           exposition à venir.
       - name: image
         label: Visuel (ateliers et stages)
-        widget: string
+        widget: image
         required: false
         hint: >-
-          Chemin public commençant par /images, ex. « /images/front.webp ».
-          Vide pour les expositions à venir : leur affiche est déduite du slug.
+          Laisser vide pour les expositions à venir : leur affiche est déduite
+          du slug. Le chemin enregistré commence par le dossier public
+          (/images), ce qui permet au CMS d'afficher la vignette.
       - name: alt
         label: Texte alternatif
         widget: string
