@@ -14,6 +14,7 @@ title: Collection
 -->
 
 <p class="collection-chapeau">
-  Les collections du <em>commun des mortels</em> : des photographies de famille
-  ordinaires, rassemblées par thème, comme elles ont été trouvées.
+  Pour donner une idée de la collection, quelques photos illustrent chacune des
+  400 séries. Au fil du temps, toutes seront représentées. Abonnez-vous à la
+  newsletter pour être informé des nouvelles mises en ligne.
 </p>

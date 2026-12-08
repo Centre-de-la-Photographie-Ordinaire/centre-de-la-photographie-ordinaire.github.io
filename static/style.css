@@ -1011,27 +1011,8 @@ body {
 .galerie-fleche:hover { background: var(--accent); color: var(--ardoise); }
 .galerie-fleche:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.galerie-legende {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.35rem 0.7rem;
-  background: rgba(20, 23, 26, 0.66);
-  color: var(--ink);
-  font-family: var(--font-titre);
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  text-transform: lowercase;
-  opacity: 0;
-  transition: opacity 0.15s;
-  pointer-events: none;
-}
-.galerie-vue:hover .galerie-legende,
-.galerie-vue:focus-within .galerie-legende { opacity: 1; }
-.galerie-legende-num { color: var(--accent); }
+/* (l'ancienne légende .galerie-legende posée en bas de la grande image a été
+   retirée en 2026-12 : plus de bandeau nom + rang au survol.) */
 
 /* --- bandeau de vignettes --- */
 .galerie-pellicule {
@@ -1078,9 +1059,9 @@ body {
 .galerie-vignette.est-active img { border-color: var(--accent); }
 .galerie-vignette:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* pas de survol au doigt : les flèches et la légende restent visibles */
+/* pas de survol au doigt : les flèches restent visibles */
 @media (hover: none) {
-  .galerie-fleche, .galerie-legende { opacity: 1; }
+  .galerie-fleche { opacity: 1; }
 }
 
 @media (max-width: 700px) {
@@ -1551,21 +1532,8 @@ body {
   max-width: 62rem;
   border-bottom: 1px solid rgba(245, 239, 228, 0.12);
 }
-.parutions-titre {
-  font-family: var(--font-titre);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  margin: 0 0 0.5rem;
-  color: var(--accent);
-}
-.parutions-intro {
-  max-width: 38rem;
-  margin: 0 0 1.1rem;
-  color: var(--dim);
-  font-size: 0.95rem;
-}
-
+/* .parutions-titre et .parutions-intro ont été retirés en 2026-12 (retour
+   client) : le bloc commence désormais par le libellé du champ. */
 .parutions-form {
   display: flex;
   flex-wrap: wrap;
@@ -1603,6 +1571,12 @@ body {
   padding: 0.5rem 1.4rem;
   cursor: pointer;
   transition: background 0.15s;
+  /* libellé long (« S'abonner à la newsletter ») depuis 2026-12 : il peut se
+     replier proprement plutôt que de déborder de la colonne. */
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  max-width: 100%;
 }
 .parutions-envoyer:hover { background: var(--ink); }
 .parutions-envoyer:disabled { opacity: 0.55; cursor: progress; }

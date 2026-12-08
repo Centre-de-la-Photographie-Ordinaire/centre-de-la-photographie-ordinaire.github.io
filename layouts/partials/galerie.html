@@ -31,8 +31,10 @@
 
     <div class="galerie" data-galerie hidden>
       <figure class="galerie-vue" data-galerie-vue>
-        {{/* .galerie-cadre se règle sur l'image : c'est lui qui porte les flèches
-             et la légende, pour qu'elles tombent sur les bords de la photo. */}}
+        {{/* .galerie-cadre se règle sur l'image : c'est lui qui porte les flèches,
+             pour qu'elles tombent sur les bords de la photo. Plus de légende
+             (retour client 2026-12) : le nom de la collection est déjà dans le
+             <summary>, le rang dans le aria-label des vignettes et l'URL. */}}
         <div class="galerie-cadre">
           <a class="galerie-image-lien" data-galerie-lien href="#" tabindex="-1" aria-hidden="true">
             <img class="galerie-image" data-galerie-image alt="" decoding="async" />
@@ -45,10 +47,6 @@
                   data-galerie-next aria-label="Image suivante">
             <span aria-hidden="true">›</span>
           </button>
-          <figcaption class="galerie-legende">
-            <span class="galerie-legende-nom">{{ .name }}</span>
-            <span class="galerie-legende-num" data-galerie-legende-num aria-hidden="true"></span>
-          </figcaption>
         </div>
       </figure>
 

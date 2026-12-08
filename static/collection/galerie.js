@@ -64,7 +64,6 @@
       vue: el.querySelector('[data-galerie-vue]'),
       prev: el.querySelector('[data-galerie-prev]'),
       next: el.querySelector('[data-galerie-next]'),
-      legendeNum: el.querySelector('[data-galerie-legende-num]'),
       index: 0,
       built: false,
       thumbs: []
@@ -134,7 +133,6 @@
     item.image.height = img.h;
 
     item.lien.href = asset(img.large);
-    item.legendeNum.textContent = num + ' / ' + count;
 
     item.thumbs.forEach(function (t, i) {
       var on = i === item.index;
@@ -287,6 +285,17 @@
   }
 
   /* --- ouverture / fermeture --- */
+
+  // clic droit neutralisé sur toute la liste : grande image ET vignettes, en un
+  // seul écouteur (les galeries sont construites à l'ouverture, un écouteur par
+  // collection devrait être reposé à chaque build). Retour client 2026-12.
+  // Ctrl+clic (macOS) déclenche aussi contextmenu : il est bloqué comme le
+  // reste — c'est le comportement voulu, le lien de la grande image reste
+  // disponible au clic simple et par son href.
+  list.addEventListener('contextmenu', function (e) {
+    var cible = e.target;
+    if (cible && cible.closest('.galerie')) e.preventDefault();
+  });
 
   Array.prototype.forEach.call(
     list.querySelectorAll('details.collection-item'),
