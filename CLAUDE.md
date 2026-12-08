@@ -60,18 +60,37 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 
 ## Build & Test
 
-_Add your build and test commands here_
-
 ```bash
-# Example:
-# npm install
-# npm test
+hugo build --minify --baseURL "https://www.centredelaphotographieordinaire.fr/"
+hugo server          # dev sur http://localhost:1313/, /admin/ inclus
 ```
+
+`hugo build` échoue volontairement si `data/collection.json` manque : c'est le
+garde-fou de `layouts/partials/galerie.html`, pas un bug.
 
 ## Architecture Overview
 
-_Add a brief overview of your project architecture_
+**Ce dépôt est la source unique** du site https://www.centredelaphotographieordinaire.fr
+(Hugo + Pages via artefact). Il n'y a plus de dépôt en amont : l'ancien
+`website-draft` a été absorbé et son script de sync supprimé le 2026-12-08.
+Éditer `content/`, `layouts/`, `static/` et `hugo.toml` ici est normal.
+
+Généré, à ne pas éditer à la main :
+- `data/collection.json` + `static/collection/` → `tools/import-collection.py`
+- `static/images/agenda/`, `static/documents/agenda/` → `tools/build-agenda.sh`
+- `static/diaporama/images/` → `tools/build-diaporama.sh`
+- `public/` → `hugo build`
+
+`/admin/` sert Sveltia CMS (config dans `static/admin/config.yml`, référence dans
+`tools/sveltiacms/`). **Un enregistrement dans `/admin/` commit sur `main` et
+déploie en production** : tester sur une branche jetable.
 
 ## Conventions & Patterns
 
-_Add your project-specific conventions here_
+- Contenu des pages en HTML dans le Markdown (classes maison : `objet-layout`,
+  `missions-jaune`, `agenda-item`…) et non en Markdown pur : la charte en dépend.
+- `content/collection/index.md` ne contient que le chapeau ; la liste est générée.
+- Commentaires dans les pages en Markdown : `<!-- -->`, jamais `{{/* */}}`
+  (Hugo l'afficherait en clair selon la version).
+- Voir `README.md` pour l'historique et `tools/sveltiacms/README-config.md` pour
+  le périmètre du CMS.

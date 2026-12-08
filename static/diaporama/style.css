@@ -1,7 +1,7 @@
 /* fonte des titres : DINdong, auto-hébergée par le site (static/fonts/).
-   Depuis /experiments/nouveau-diaporama/ elle est à ../../fonts/ ; sur le site
-d'organisation (diaporama servi à la racine, ressources dans /diaporama/)
- tools/sync-staging.sh réécrit ce chemin en ../fonts/. */
+   Le diaporama vit dans /diaporama/ et la fonte du site dans /fonts/ : d'où
+   ../fonts/. (L'ancien script de sync réécrivait ce chemin depuis
+   ../../fonts/ ; il n'existe plus, ce fichier est la référence.) */
 @font-face {
   font-family: "DINdong";
   src: url("../fonts/dindong/DINdong.woff2") format("woff2"),
