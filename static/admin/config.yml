@@ -51,8 +51,10 @@ output:
 
 collections:
   # -------------------------------------------------------------------------
-  # Expositions — le contenu est déjà piloté par des données : le front matter
-  # « expos: » est une liste d'objets. C'est la collection la plus sûre.
+  # Expositions — UNE exposition = UN fichier de content/expositions/.
+  # (cpo-eaa : avant le 2026-12-08, les 23 expositions vivaient en liste imbriquée
+  # dans un index.md unique, donc indissociables dans l'UI. Depuis, chacune est une
+  # entrée à part entière : on l'ouvre, on la modifie, on la supprime seule.)
   # -------------------------------------------------------------------------
   - name: expositions
     label: Expositions
@@ -60,43 +62,85 @@ collections:
     folder: /content/expositions
     extension: md
     format: frontmatter
-    # le corps Markdown de la page est vide et sert au chapeau : on le protège
-    # en lecture seule pour éviter qu'un éditeur n'écrase le layout
     identifier_field: title
     preview_path: expositions
+    summary: "{{fields.annee}} · {{fields.nom}}"
+    # Nom de fichier = <annee>-<slug du nom>. Deux expositions peuvent porter le
+    # même nom à des années différentes (LUSSAN MILLE PHOTOS 2016 et 2017) :
+    # l'année est indispensable pour ne pas s'écraser l'une l'autre.
+    slug: "{{fields.annee}}-{{fields.nom}}"
     fields:
       - name: title
-        label: Titre de la page
+        label: Titre (nom de l'exposition)
         widget: string
-        hint: Affiché dans le menu (le libellé vient de hugo.toml, ici c'est le titre de page).
+        hint: Le nom tel qu'il s'affiche. Sert aussi d'identifiant dans le CMS.
+      - name: nom
+        label: Nom affiché
+        widget: string
+        hint: En principe identique au titre. C'est ce que lisent le site et l'export.
+      - name: annee
+        label: Année
+        widget: string
+        hint: >-
+          Garder des GUILLEMETS ("2025"). Ce n'est PAS le champ « date » :
+          « date » est réservé par Hugo, qui exige une date complète et refuse
+          une année seule (erreur de build). Le tri se fait sur ce champ + ordre.
+      - name: ordre
+        label: Ordre dans la liste
+        widget: number
+        value_type: int
+        required: false
+        hint: >-
+          Position dans la page publique (0 = première). Reproduit l'ordre validé
+          par le client, qui n'est ni alphabétique ni strictement chronologique.
+          Laisser vide pour une nouvelle exposition : elle passera en fin de liste.
+      - name: lieu
+        label: Lieu
+        widget: string
+      - name: image
+        label: Visuel
+        widget: image
+        required: false
+        hint: Sans visuel, aucun cadre n'est affiché (comportement voulu).
       - name: body
-        label: Chapeau (facultatif)
+        label: Texte de la page (facultatif)
         widget: markdown
         required: false
-      - name: expos
-        label: Expositions
-        label_singular: Exposition
-        widget: list
-        summary: "{{fields.date}} · {{fields.nom}}"
+        hint: >-
+          Facultatif. N'apparaît qu'en ouvrant l'exposition depuis son URL
+          directe ; la liste publique /expositions/ n'affiche que le nom, le lieu
+          et le visuel.
+
+  # -------------------------------------------------------------------------
+  # Page d'accueil des expositions (/expositions/) — le visuel fixe de gauche et
+  # sa légende. Rendue par layouts/expositions/list.html depuis
+  # data/expositions.json. Seule la DONNÉE est exposée : le montage de la page
+  # reste du code (cpo-a3w).
+  # -------------------------------------------------------------------------
+  - name: expositions_accueil
+    label: Expositions · page d'accueil
+    files:
+      - name: expositions_accueil
+        label: Visuel et légende
+        file: /data/expositions.json
+        format: json
         fields:
-          - name: nom
-            label: Nom
-            widget: string
-          - name: date
-            label: Année
+          - name: image_fixe
+            label: Image fixe de gauche
+            widget: image
+            hint: Affichée en grand à gauche de la liste des expositions.
+          - name: image_fixe_alt
+            label: Texte alternatif de l'image
             widget: string
             hint: >-
-              Garder des GUILLEMETS ("2025"). Un nombre casserait le tri du
-              gabarit (sort . "date" "asc"). C'est une année ou un libellé,
-              pas une date complète.
-          - name: lieu
-            label: Lieu
-            widget: string
-          - name: image
-            label: Visuel
-            widget: image
-            required: false
-            hint: Sans visuel, aucun cadre n'est affiché (comportement voulu).
+              Décrit l'image pour les lecteurs d'écran et le référencement.
+              Exemple : « Femme avec du scotch adhésif sur les yeux ».
+          - name: legende
+            label: Légende sous l'image
+            widget: text
+            hint: >-
+              HTML simple accepté. Utiliser <br> pour aller à la ligne.
+              Exemple : « Dommage !<br>Centre d'art et de photographie, Lectoure ».
 
   # -------------------------------------------------------------------------
   # Agenda — deux listes dans data/agenda.json, rendues par
