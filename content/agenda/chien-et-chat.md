@@ -6,7 +6,7 @@ slug: "chien-et-chat"
 titre: "Chiens et chats"
 periode: "Du 29 Janvier au 13 Mars 2027"
 alt: "Chiens et chats"
-pdf: "chien-et-chat.pdf"
+pdf: "/images/documents/agenda/chien-et-chat.pdf"
 texte:
   - "Chiens et chats"
   - "Du maître ou du chien, qui domine l’autre ?"

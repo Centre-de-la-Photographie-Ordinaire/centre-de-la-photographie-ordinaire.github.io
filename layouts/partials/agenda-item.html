@@ -44,7 +44,7 @@
     <p class="agenda-dialog-periode">{{ $item.periode }}</p>
     <img class="agenda-dialog-affiche" src="{{ $affiche | relURL }}" alt="{{ $item.alt }}" width="{{ $dimA.w }}" height="{{ $dimA.h }}" loading="lazy" />
     {{- with $item.pdf }}
-    <p class="agenda-dialog-telecharger"><a href="{{ printf "documents/agenda/%s" . | relURL }}" download>télécharger l’affiche (PDF)&nbsp;↓</a></p>
+    <p class="agenda-dialog-telecharger"><a href="{{ . | relURL }}" download>télécharger l’affiche (PDF)&nbsp;↓</a></p>
     {{- end }}
     {{- range $item.texte }}
     <p>{{ . | safeHTML }}</p>

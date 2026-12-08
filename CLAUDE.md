@@ -77,7 +77,7 @@ garde-fou de `layouts/partials/galerie.html`, pas un bug.
 
 Généré, à ne pas éditer à la main :
 - `data/collection.json` + `static/collection/` → `tools/import-collection.py`
-- `static/images/agenda/`, `static/documents/agenda/` → `tools/build-agenda.sh`
+- `static/images/agenda/`, `static/images/documents/agenda/` → `tools/build-agenda.sh`
 - `static/diaporama/images/` → `tools/build-diaporama.sh`
 - `public/` → `hugo build`
 

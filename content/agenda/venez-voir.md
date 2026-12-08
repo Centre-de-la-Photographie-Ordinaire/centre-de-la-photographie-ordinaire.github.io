@@ -4,7 +4,7 @@ section: "ateliers"
 ordre: 3
 titre: "Venez voir !"
 meta: "atelier gratuit · entrée libre"
-image: "images/front.webp"
+image: "/images/front.webp"
 alt: "Venez voir !"
 contact: "Tel : <a href=\"tel:+33626822334\">06 26 82 23 34</a>"
 texte:

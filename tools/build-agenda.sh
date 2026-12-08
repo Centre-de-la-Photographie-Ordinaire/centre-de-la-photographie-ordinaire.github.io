@@ -6,7 +6,7 @@
 #
 # Pour chaque affiche (JPEG 3508 × 4782, imprimée en A2) on produit :
 #   static/images/agenda/<slug>-<largeur>.jpg   vignette + affiche du dialog
-#   static/documents/agenda/<slug>.pdf          le PDF téléchargeable
+#   static/images/documents/agenda/<slug>.pdf   le PDF téléchargeable
 # et on affiche la liste des fichiers écrits.
 #
 # Les sources pèsent 3 à 15 Mo et les PDF jusqu'à ~3 Mo : rien de tout ça ne
@@ -18,7 +18,7 @@ set -euo pipefail
 SRC="${1:-/home/alx/org/projects/professional/commundesmortels/page agenda}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 IMG="$ROOT/static/images/agenda"
-DOC="$ROOT/static/documents/agenda"
+DOC="$ROOT/static/images/documents/agenda"
 
 # slug | fichier image source | fichier pdf source
 AFFICHES=(
