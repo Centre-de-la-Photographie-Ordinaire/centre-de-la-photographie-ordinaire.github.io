@@ -14,7 +14,7 @@
 backend:
   name: github
   repo: Centre-de-la-Photographie-Ordinaire/centre-de-la-photographie-ordinaire.github.io
-  branch: main
+  branch: test/f5f-verify
 
 # La racine est écrite par static/index.html (le diaporama) : Hugo ne rend pas
 # de page d'accueil.
