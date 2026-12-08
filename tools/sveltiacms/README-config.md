@@ -1,5 +1,7 @@
 # config Sveltia — référence et justifications
 
+> Doc destinée au client : `GUIDE-EDITEUR.md`, dans le même dossier.
+
 `config.yml` ici est la **référence**. La copie **servie** est `static/admin/config.yml`,
 et les deux doivent rester identiques :
 
