@@ -295,9 +295,16 @@ collections:
     folder: /data/collection-textes
     extension: json
     format: json
-    identifier_field: nom
-    summary: "{{dirname}}"
+    identifier_field: theme
+    summary: "{{fields.theme}}"
     fields:
+      - name: theme
+        label: Thème
+        widget: string
+        hint: >-
+          Nom du thème tel qu'il vient du répertoire. Sert de repère dans la
+          liste ; pour changer ce qui s'affiche sur le site, utiliser le champ
+          « Nom affiché » ci-dessous.
       - name: nom
         label: Nom affiché du thème
         widget: string
