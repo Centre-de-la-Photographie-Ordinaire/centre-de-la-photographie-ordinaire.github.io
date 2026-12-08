@@ -42,13 +42,65 @@ différente produirait un diff géant au premier save.
   La racine du site est ce fichier ; aucune collection ne doit pouvoir l'écraser.
 - **style.css, layouts/, hugo.toml, tools/** : code.
 
+## liste noire — vérifiée dans l'UI (2026-12-08)
+
+Ces points ne sont pas des intentions : ils ont été testés dans `/admin/` avec une
+session authentifiée sur le vrai dépôt.
+
+| à exclure | comment c'est garanti | vérifié |
+|---|---|---|
+| `static/collection` (3 779 fichiers) | hors `media_folder` | ✅ absent de l'asset library ; « All Assets » = 41 fichiers |
+| `static/diaporama` (231) | idem | ✅ absent |
+| `data/collection.json` | pas déclaré comme contenu | ✅ jamais listé |
+| `static/style.css` | hors `media_folder` | ✅ recherche « style.css » → « No files found. » |
+| `hugo.toml`, `layouts/`, `tools/` | idem | ✅ inatteignables |
+| `content/agenda/index.md` | champ `body` en `readonly: true` | ✅ aucun bouton Save |
+
+Chronométrage : l'asset library charge en **4 122 ms** pour 41 fichiers (localhost).
+C'est le repère : si un jour ce nombre approche 3 800, c'est que la collection est
+revenue dans le périmètre.
+
+⚠️ Ne jamais élargir `media_folder` à `/static` : cela ferait passer 4 010 fichiers
+supplémentaires dans le périmètre du CMS, pour un service rendu nul (le script
+`tools/import-collection.py` doit rester le seul à écrire la collection).
+
 ## état des collections
 
 | collection | état | suite |
 |---|---|---|
 | `expositions` | éditable | — |
-| `agenda` | **lecture seule** | ouvrir après cpo-092 (sortir les données vers `data/agenda.json`) |
+| `agenda` | **lecture seule** (vérifié : pas de bouton Save) | ouvrir après cpo-092 (sortir les données vers `data/agenda.json`) |
 
 `agenda` est en lecture seule parce que le corps est du HTML avec des panneaux
 `<dialog>` dupliqués, des `srcset` et des ancres `#agenda-panneau-<slug>`. Éditer
 ça depuis une UI casserait la page ; il faut d'abord sortir les données (cpo-092).
+
+## comportement du premier enregistrement (mesuré)
+
+Un aller-retour réel (édition d'un champ `lieu`, save, commit `c58babac`) donne ce diff :
+
+```diff
+-title: Expositions
++title: "Expositions"                    # quote ajouté par output.yaml
+-    lieu: "Lectoure (Gers)"
++    lieu: "Lectoure (Gers) — …"         # la modification
+ ---                                     # ligne vide finale retirée
+```
+
+Rien d'autre : pas de réécriture, pas de réindentation, les 23 items et l'ordre des
+clés sont conservés, `date: "2025"` reste une chaîne (tri intact), accents et
+apostrophes préservés. Rebuild Hugo sur le fichier exact produit : succès.
+
+Les deux écarts sont cosmétiques et acceptés. `quote: none` les supprimerait mais
+dé-quoterait tous les champs existants au premier save — même bruit, autre endroit.
+
+## test de bout en bout (procédure)
+
+Ne jamais éprouver une sauvegarde sur `main` : elle partirait en production.
+```sh
+git checkout -b test/sveltia && sed -i 's/branch: main/branch: test\/sveltia/' static/admin/config.yml
+git commit -am "test" && git push -u origin test/sveltia
+# éditer dans /admin/, puis relire :
+git fetch -q origin && git diff origin/main..origin/test/sveltia -- content/
+# puis SUPPRIMER la branche et remettre branch: main
+```
