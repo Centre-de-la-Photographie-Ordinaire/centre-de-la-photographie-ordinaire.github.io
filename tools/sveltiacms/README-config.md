@@ -106,3 +106,19 @@ git commit -am "test" && git push -u origin test/sveltia
 git fetch -q origin && git diff origin/main..origin/test/sveltia -- content/
 # puis SUPPRIMER la branche et remettre branch: main
 ```
+
+## chaîne de déploiement (mesurée)
+
+Du commit à la visibilité sur https://www.centredelaphotographieordinaire.fr : **2 min 36 s**
+(mesuré le 2026-12-08 par une sonde écrite dans `data/agenda.json`, puis retirée —
+1 min 32 s pour le retrait). Détail : run Actions 42-50 s, deployment `github-pages`
+créé 2 min après le commit, puis propagation du CDN. Le navigateur peut garder la
+version précédente jusqu'à 10 minutes (`cache-control: max-age=600`).
+
+Chaque push crée un deployment GitHub (`environment: github-pages`) avec une status
+`success` et un `environment_url` : c'est ce que Sveltia lit pour afficher l'état,
+sans configuration (`preview_context` par défaut = `backend`).
+
+HTTPS est forcé sur le domaine depuis le 2026-12-08 (`https_enforced: true`) : `http://`
+répond 301 vers `https://`. Sans cela, l'API annonçait une URL canonique en `http://`, et
+le bouton « voir le site » du CMS pouvait donc pointer en clair.

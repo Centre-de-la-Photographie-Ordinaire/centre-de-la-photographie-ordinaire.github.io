@@ -70,12 +70,13 @@ la page.
 ## 4. combien de temps avant que ce soit en ligne ?
 
 1. Vous cliquez sur **Save** → la modification est enregistrée (quelques secondes).
-2. Le site se reconstruit automatiquement : **une minute environ**.
+2. Le site se reconstruit automatiquement : **deux à trois minutes** (mesuré :
+   2 min 36 s du clic à la publication, le 8 décembre 2026).
 3. Votre navigateur peut garder l'ancienne version jusqu'à **10 minutes**.
 
-Donc : si vous ne voyez rien changer tout de suite, attendez un peu, puis
-rechargez la page en forçant (`Ctrl` + `F5` ou `Cmd` + `Shift` + `R`). Ce n'est
-pas une erreur.
+Donc : si vous ne voyez rien changer tout de suite, attendez trois bonnes
+minutes, puis rechargez la page en forçant (`Ctrl` + `F5` ou `Cmd` +
+`Shift` + `R`). Ce n'est pas une erreur.
 
 ## 5. si quelque chose ne va pas
 
