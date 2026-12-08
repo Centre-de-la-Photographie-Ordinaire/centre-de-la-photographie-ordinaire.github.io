@@ -66,7 +66,7 @@ jobs:
         run: |
           set -eux
           python3 - <<'PY'
-          import ftplib, os
+          import ftplib, os, time
 
           host = os.environ["FTP_HOST"]
           user = os.environ["FTP_USER"]
@@ -84,26 +84,74 @@ jobs:
           # localement est considéré comme acquis. Comme le runner part d'un
           # disque vierge à chaque run, ça revient à télécharger une fois — et si
           # un run précédent a été interrompu, il reprend sans tout refaire.
+          # --- progression -------------------------------------------------
+          # Le run précédent est resté muet 23 minutes : impossible de savoir
+          # s'il avançait encore. On trace donc, avec horodatage et débit :
+          # une ligne par dossier, une ligne toutes les N images, et un rappel
+          # régulier même quand un gros fichier prend du temps.
+          started = time.time()
+
+          def stamp():
+              e = int(time.time() - started)
+              return f"[{e // 60:02d}:{e % 60:02d}]"
+
+          themes = ftp.nlst(remote)
+          total_themes = len(themes)
+          print(f"{stamp()} {total_themes} dossiers à parcourir sur {remote}", flush=True)
+
           n = 0
-          for theme in ftp.nlst(remote):
+          sent = 0
+          skipped = 0
+          nbytes = 0
+          last_report = time.time()
+
+          for idx, theme in enumerate(themes, 1):
               name = theme.rstrip("/").rsplit("/", 1)[-1]
               ldir = os.path.join(local, name)
               os.makedirs(ldir, exist_ok=True)
               ftp.cwd(f"{remote}/{name}")
-              for fn in ftp.nlst():
-                  base = fn.rsplit("/", 1)[-1]
-                  if not base.lower().endswith(exts):
-                      continue
+              files = [f.rsplit("/", 1)[-1] for f in ftp.nlst()]
+              files = [f for f in files if f.lower().endswith(exts)]
+              theme_sent = 0
+              theme_bytes = 0
+              for base in files:
                   lpath = os.path.join(ldir, base)
                   if os.path.exists(lpath):
                       n += 1
+                      skipped += 1
                       continue
                   with open(lpath, "wb") as fh:
                       ftp.retrbinary(f"RETR {base}", fh.write, blocksize=1 << 20)
+                  size = os.path.getsize(lpath)
                   n += 1
+                  sent += 1
+                  nbytes += size
+                  theme_sent += 1
+                  theme_bytes += size
+                  # une ligne toutes les 25 images, pour ne pas noyer le log
+                  if sent % 25 == 0:
+                      rate = nbytes / max(time.time() - started, 1) / 1e6
+                      print(
+                          f"{stamp()} {sent} images téléchargées, "
+                          f"{nbytes / 1e6:.0f} Mo, {rate:.1f} Mo/s",
+                          flush=True,
+                      )
+                  last_report = time.time()
+              print(
+                  f"{stamp()} [{idx:2}/{total_themes}] {name:30} "
+                  f"{len(files):3} images dont {theme_sent} nouvelles "
+                  f"({theme_bytes / 1e6:.1f} Mo) | total {n}/{sent} env./{skipped} déjà là",
+                  flush=True,
+              )
 
           ftp.quit()
-          print(f"{n} fichiers téléchargés dans {local}")
+          elapsed = int(time.time() - started)
+          rate = nbytes / max(elapsed, 1) / 1e6
+          print(
+              f"{stamp()} TERMINÉ : {n} fichiers ({sent} téléchargés, {skipped} déjà "
+              f"présents), {nbytes / 1e6:.1f} Mo en {elapsed}s ({rate:.1f} Mo/s)",
+              flush=True,
+          )
           if n == 0:
               raise SystemExit("aucun fichier sur le FTP : rien à importer")
           PY
