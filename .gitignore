@@ -19,3 +19,6 @@ tools/sveltiacms/TOKEN.local.md
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Guide éditrice/éditeur privé — identifiants FTP, jamais versionné
+tools/collections/GUIDE-COLLECTIONS.local.md
