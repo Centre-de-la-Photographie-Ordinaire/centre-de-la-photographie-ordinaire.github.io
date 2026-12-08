@@ -8,7 +8,13 @@
   </head>
   <body>
     <!-- Sveltia CMS : pas de CSS séparé, pas de type="module" (cf. docs/start).
-         Config dans le même dossier : config.yml. -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+         Config dans le même dossier : config.yml.
+
+         VERSION ÉPINGLÉE VOLONTAIREMENT (cpo-cka) : sans numéro de version,
+         unpkg sert la DERNIÈRE release à chaque chargement — une mise à jour
+         non maîtrisée d'un composant qui écrit dans ce dépôt, sans personne
+         pour la valider. Pour monter de version : changer le numéro ici,
+         rebuild, et refaire un tour dans /admin/ avant de déployer. -->
+    <script src="https://unpkg.com/@sveltia/cms@5.6.7/dist/sveltia-cms.js"></script>
   </body>
 </html>

@@ -10,13 +10,17 @@ Adresse de l'administration : **https://www.centredelaphotographieordinaire.fr/a
 ## 1. se connecter
 
 1. Ouvrir l'adresse ci-dessus.
-2. Cliquer sur **Sign In Using Access Token** (ou *Sign In with GitHub* si vous
-   avez un compte GitHub).
-3. Coller le jeton qui vous a été remis.
+2. Cliquer sur **Sign In with Token**.
+3. Coller le jeton qui vous a été remis, puis valider.
 
-⚠️ Le jeton est un **mot de passe** : ne pas le partager, ne pas le mettre dans un
-courriel. Il est mémorisé par votre navigateur, vous n'aurez pas à le retaper à
-chaque fois. Sur un ordinateur partagé, pensez à vous déconnecter.
+C'est fait une seule fois : votre navigateur le retient ensuite.
+
+⚠️ Ce jeton est un **mot de passe** : ne pas le partager, ne pas le mettre dans un
+courriel. Sur un ordinateur partagé, déconnectez-vous après usage.
+
+⚠️ **Le jeton expire** à la date annoncée quand il vous a été remis. Passé cette
+date, l'écran de connexion refuse sans expliquer pourquoi : demandez-en un nouveau,
+c'est l'incident le plus courant.
 
 Le site fonctionne aussi depuis un téléphone ou une tablette.
 

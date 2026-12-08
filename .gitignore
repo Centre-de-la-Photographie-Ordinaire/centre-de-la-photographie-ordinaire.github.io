@@ -3,6 +3,16 @@ resources/_gen/
 .DS_Store
 .hugo_build.lock
 
+# Secrets locaux — JAMAIS versionnés.
+# Le jeton d'accès de /admin/ et les identifiants qui vont avec (cf.
+# tools/sveltiacms/AUTH.md). Le motif couvre tout fichier .env et tout jeton
+# posé à la main dans tools/sveltiacms/.
+.env
+.env.*
+*.token
+*.pat
+tools/sveltiacms/TOKEN.local.md
+
 # Beads / Dolt files (added by bd init)
 .dolt/
 *.db

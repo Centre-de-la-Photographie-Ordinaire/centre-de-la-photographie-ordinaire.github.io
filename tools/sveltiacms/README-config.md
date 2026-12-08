@@ -1,6 +1,7 @@
 # config Sveltia — référence et justifications
 
 > Doc destinée au client : `GUIDE-EDITEUR.md`, dans le même dossier.
+> Authentification (décision, jetons, retrait d'un utilisateur) : `AUTH.md`.
 
 `config.yml` ici est la **référence**. La copie **servie** est `static/admin/config.yml`,
 et les deux doivent rester identiques :
@@ -76,6 +77,28 @@ supplémentaires dans le périmètre du CMS, pour un service rendu nul (le scrip
 `agenda` est en lecture seule parce que le corps est du HTML avec des panneaux
 `<dialog>` dupliqués, des `srcset` et des ancres `#agenda-panneau-<slug>`. Éditer
 ça depuis une UI casserait la page ; il faut d'abord sortir les données (cpo-092).
+
+## authentification : jeton seul, aucune infrastructure
+
+Voir `AUTH.md`. Décision : **personal access token (PAT) fine-grained**, émis par le
+compte **`@alx`** et limité au seul dépôt
+`Centre-de-la-Photographie-Ordinaire/centre-de-la-photographie-ordinaire.github.io`.
+**Aucune** dépendance à Cloudflare, à un Worker ou à une GitHub App — c'est un choix
+explicite, motivé par le refus d'ajouter un hébergement tiers à un site statique.
+
+Conséquences assumées : un jeton `Contents: write` de longue durée, **partagé** par
+les personnes qui éditent (les commits apparaissent sous `@alx`, pas sous l'auteur
+réel). La révocation n'est pas un sujet : un seul jeton à remplacer (`AUTH.md` §6).
+Le dépôt doit tout de même porter un ruleset anti-force-push sur `main`.
+
+∅ Le bloc `backend:` de `config.yml` ne doit contenir **que** `name`, `repo`,
+`branch`. Aucun `auth_type`, `base_url`. Vérifié.
+
+⚠️ `static/admin/index.html` charge Sveltia **épinglé à une version**
+(`@sveltia/cms@5.6.7`) : sans numéro, unpkg sert la dernière release à chaque
+chargement, soit une mise à jour non maîtrisée d'un composant qui écrit dans le
+dépôt. Pour monter de version : changer le numéro, rebuild, retester `/admin/`.
+Voir `AUTH.md` §4.4.
 
 ## comportement du premier enregistrement (mesuré)
 
