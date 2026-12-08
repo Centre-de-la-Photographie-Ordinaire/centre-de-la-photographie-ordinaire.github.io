@@ -79,6 +79,11 @@ jobs:
           ftp.login(user, pwd)
           ftp.voidcmd("TYPE I")
 
+          # ATTENTION : ce serveur refuse SIZE (550 « not allowed in ASCII mode »),
+          # même après TYPE I. On ne s'en sert donc pas : un fichier déjà présent
+          # localement est considéré comme acquis. Comme le runner part d'un
+          # disque vierge à chaque run, ça revient à télécharger une fois — et si
+          # un run précédent a été interrompu, il reprend sans tout refaire.
           n = 0
           for theme in ftp.nlst(remote):
               name = theme.rstrip("/").rsplit("/", 1)[-1]
@@ -90,12 +95,9 @@ jobs:
                   if not base.lower().endswith(exts):
                       continue
                   lpath = os.path.join(ldir, base)
-                  try:
-                      if os.path.getsize(lpath) == ftp.size(base):
-                          n += 1
-                          continue
-                  except OSError:
-                      pass
+                  if os.path.exists(lpath):
+                      n += 1
+                      continue
                   with open(lpath, "wb") as fh:
                       ftp.retrbinary(f"RETR {base}", fh.write, blocksize=1 << 20)
                   n += 1
