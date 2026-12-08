@@ -278,6 +278,49 @@ collections:
                   <a href="tel:+33626822334">06 26 82 23 34</a>.
 
   # -------------------------------------------------------------------------
+  # Collection · textes des thèmes — un fichier par thème, data/collection-textes/
+  # <slug>.json (cpo-fhd). Permet de renommer un thème et/ou d'ajouter un texte
+  # de présentation, sans toucher aux images.
+  #
+  # PÉRIMÈTRE VOLONTAIREMENT LIMITÉ : ni les photos ni data/collection.json.
+  # Cet index est réécrit en entier par tools/import-collection.py depuis un
+  # répertoire hors dépôt (944 images, 3 779 fichiers WebP) ; le déclarer dans le
+  # CMS annulerait la protection de cpo-rg1/cpo-a83 (asset library inutilisable)
+  # et le prochain import écraserait les saisies. Ces fichiers-ci, le générateur
+  # ne les touche jamais.
+  # -------------------------------------------------------------------------
+  - name: collection_textes
+    label: Collection · textes des thèmes
+    label_singular: Thème
+    folder: /data/collection-textes
+    extension: json
+    format: json
+    identifier_field: theme
+    summary: "{{fields.theme}}"
+    fields:
+      - name: theme
+        label: Thème
+        widget: string
+        hint: >-
+          Nom du thème tel qu'il vient du répertoire. Sert de repère dans la
+          liste ; pour changer ce qui s'affiche sur le site, utiliser le champ
+          « Nom affiché » ci-dessous.
+      - name: nom
+        label: Nom affiché du thème
+        widget: string
+        required: false
+        hint: >-
+          Laisser vide pour garder le nom généré depuis le répertoire (le plus
+          souvent le bon). Le renseigner pour corriger ou préciser.
+      - name: texte
+        label: Texte de présentation (facultatif)
+        widget: text
+        required: false
+        hint: >-
+          Affiché sous le nom du thème, au-dessus de la galerie. HTML simple
+          accepté. Laisser vide si inutile.
+
+  # -------------------------------------------------------------------------
   # Contact — coordonnées, horaires, position de la carte, endpoint Formspree.
   # Rendue par layouts/contact/single.html. Seule la DONNÉE est exposée : le
   # formulaire et le montage Leaflet restent du code.

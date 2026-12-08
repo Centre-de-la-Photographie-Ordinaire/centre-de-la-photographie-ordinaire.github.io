@@ -1,0 +1,137 @@
+name: regenerate collection from SFTP
+
+# Régénère la page /collection/ depuis le dépôt SFTP du Centre.
+#
+# Pourquoi ce workflow : data/collection.json et static/collection/ sont des
+# ARTEFACTS GÉNÉRÉS (944 images, 4 largeurs WebP chacune) produits par
+# tools/import-collection.py. Ils ne s'éditent pas à la main et ne passent pas
+# par le CMS (cpo-fhd, décision 2026-12-08). La source de vérité des photos est
+# l'espace SFTP, pas le dépôt.
+#
+# Déclenchement :
+#   - cron : régénération périodique, ramasse ce qui a été déposé entre-temps ;
+#   - workflow_dispatch : bouton « Run workflow » dans l'onglet Actions.
+#
+# Ce qui est commité : UNIQUEMENT les dérivées (static/collection/,
+# data/collection.json). Les originaux ne sont jamais versionnés (décision 3) :
+# le dépôt ne grossit donc pas avec les photos sources.
+
+on:
+  schedule:
+    # tous les jours à 03:17 UTC (heure creuse, hors heures pleines GitHub)
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Réencoder toutes les images (ignore le cache de fraîcheur)'
+        type: boolean
+        default: false
+
+# un seul run à la fois : deux imports concurrents écriraient le même index
+concurrency:
+  group: collections-import
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- outils ------------------------------------------------------------
+      # Pillow (cadre gris 4:3, mesure des images) + ImageMagick 7 (encodage
+      # WebP parallèle). Le script échoue explicitement si `magick` manque.
+      - name: Installer Pillow et ImageMagick
+        run: |
+          set -eux
+          python3 -m pip install --quiet --upgrade Pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
+          magick -version | head -1
+
+      # --- récupération des sources -----------------------------------------
+      # Les originaux sont téléchargés dans un dossier de travail : ils ne sont
+      # jamais ajoutés au dépôt (le job ne fait de `git add` que sur les
+      # dérivées, plus bas). Un fichier déjà présent et de même taille n'est pas
+      # retéléchargé, pour ne pas re-payer 1,5 Go à chaque run.
+      - name: Télécharger les collections (FTP)
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PATH: ${{ secrets.FTP_PATH }}
+        run: |
+          set -eux
+          python3 - <<'PY'
+          import ftplib, os
+
+          host = os.environ["FTP_HOST"]
+          user = os.environ["FTP_USER"]
+          pwd = os.environ["FTP_PASSWORD"]
+          remote = os.environ.get("FTP_PATH") or "/collections"
+          local = "/tmp/collections-src"
+          exts = (".jpg", ".jpeg", ".png")
+
+          ftp = ftplib.FTP(host, timeout=120)
+          ftp.login(user, pwd)
+          ftp.voidcmd("TYPE I")
+
+          n = 0
+          for theme in ftp.nlst(remote):
+              name = theme.rstrip("/").rsplit("/", 1)[-1]
+              ldir = os.path.join(local, name)
+              os.makedirs(ldir, exist_ok=True)
+              ftp.cwd(f"{remote}/{name}")
+              for fn in ftp.nlst():
+                  base = fn.rsplit("/", 1)[-1]
+                  if not base.lower().endswith(exts):
+                      continue
+                  lpath = os.path.join(ldir, base)
+                  try:
+                      if os.path.getsize(lpath) == ftp.size(base):
+                          n += 1
+                          continue
+                  except OSError:
+                      pass
+                  with open(lpath, "wb") as fh:
+                      ftp.retrbinary(f"RETR {base}", fh.write, blocksize=1 << 20)
+                  n += 1
+
+          ftp.quit()
+          print(f"{n} fichiers téléchargés dans {local}")
+          if n == 0:
+              raise SystemExit("aucun fichier sur le FTP : rien à importer")
+          PY
+
+      # --- génération --------------------------------------------------------
+      - name: Régénérer l'index et les dérivées
+        run: |
+          set -eux
+          ARGS=""
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="--force"; fi
+          python3 tools/import-collection.py $ARGS /tmp/collections-src
+
+      # --- publication -------------------------------------------------------
+      # Seules les dérivées sont versionnées. On vérifie qu'aucun original ne
+      # s'est glissé dans l'arbre avant de commiter.
+      - name: Commiter les dérivées
+        run: |
+          set -eux
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/collection data/collection.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement : la collection est déjà à jour."
+            exit 0
+          fi
+          # garde-fou : le diff ne doit contenir que des dérivées
+          if git diff --cached --name-only | grep -vE '^(static/collection/|data/collection\.json)' ; then
+            echo "ERREUR : des fichiers hors périmètre seraient commités." >&2
+            exit 1
+          fi
+          COUNT=$(git diff --cached --numstat | wc -l)
+          git commit -m "chore(collection): régénération depuis le SFTP (${COUNT} fichiers)"
+          git push
