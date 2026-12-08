@@ -4,7 +4,7 @@
 # ne pas l'éditer ici, corriger website-draft puis relancer le script.
 baseURL = "https://centre-de-la-photographie-ordinaire.github.io/"
 languageCode = "fr-fr"
-title = "Centre de la photographie ordinaire · brouillons"
+title = "Centre de la photographie ordinaire"
 timeZone = "Europe/Paris"
 enableRobustParser = true
 
