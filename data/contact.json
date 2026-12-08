@@ -1,0 +1,82 @@
+{
+ "coordonnees": {
+  "nom": "Centre de la photographie ordinaire",
+  "rue": "54 grande rue Paul Saint-Martin",
+  "code_postal_ville": "32420 Simorre",
+  "email": "bonjour@centredelaphotographieordinaire.fr",
+  "telephone_affiche": "06 26 82 23 34",
+  "telephone_lien": "+33626822334"
+ },
+ "horaires": {
+  "jours": [
+   {
+    "jour": "lundi",
+    "ferme": true,
+    "creneaux": [
+     "fermé"
+    ]
+   },
+   {
+    "jour": "mardi",
+    "ferme": false,
+    "creneaux": [
+     "10 h – 12 h 30",
+     "15 h – 18 h 30"
+    ]
+   },
+   {
+    "jour": "mercredi",
+    "ferme": false,
+    "creneaux": [
+     "10 h – 12 h 30",
+     "15 h – 18 h 30"
+    ]
+   },
+   {
+    "jour": "jeudi",
+    "ferme": false,
+    "creneaux": [
+     "10 h – 12 h 30",
+     "15 h – 18 h 30"
+    ]
+   },
+   {
+    "jour": "vendredi",
+    "ferme": false,
+    "creneaux": [
+     "10 h – 12 h 30",
+     "15 h – 18 h 30"
+    ]
+   },
+   {
+    "jour": "samedi",
+    "ferme": false,
+    "creneaux": [
+     "10 h – 12 h 30",
+     "15 h – 18 h 30"
+    ]
+   },
+   {
+    "jour": "dimanche",
+    "ferme": false,
+    "creneaux": [
+     "10 h 30 – 12 h 30"
+    ]
+   }
+  ],
+  "note": [
+   "Habituellement ouvert du mardi au dimanche matin.",
+   "À vérifier par téléphone avant de venir."
+  ]
+ },
+ "carte": {
+  "lat": 43.4499035,
+  "lon": 0.7347349,
+  "zoom": 9,
+  "titre": "54 grande rue Paul Saint-Martin, 32420 Simorre",
+  "lien_itineraire": "https://maps.app.goo.gl/XvAyLPqoYrjZKy6D9"
+ },
+ "formulaire": {
+  "formspree": "https://formspree.io/f/xoedbqrj"
+ }
+}

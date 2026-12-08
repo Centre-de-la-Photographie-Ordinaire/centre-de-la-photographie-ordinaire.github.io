@@ -195,6 +195,89 @@ collections:
                   Affichée sous la description, en petit. Lien téléphone :
                   <a href="tel:+33626822334">06 26 82 23 34</a>.
 
+  # -------------------------------------------------------------------------
+  # Contact — coordonnées, horaires, position de la carte, endpoint Formspree.
+  # Rendue par layouts/contact/single.html. Seule la DONNÉE est exposée : le
+  # formulaire et le montage Leaflet restent du code.
+  # -------------------------------------------------------------------------
+  - name: contact
+    label: Contact
+    files:
+      - name: contact
+        label: Coordonnées et horaires
+        file: /data/contact.json
+        format: json
+        fields:
+          - name: coordonnees
+            label: Coordonnées
+            widget: object
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: rue, label: Rue, widget: string }
+              - { name: code_postal_ville, label: Code postal et ville, widget: string }
+              - { name: email, label: Adresse e-mail, widget: string }
+              - name: telephone_affiche
+                label: Téléphone (tel qu'affiché)
+                widget: string
+                hint: Ex. « 06 26 82 23 34 ».
+              - name: telephone_lien
+                label: Téléphone (lien cliquable)
+                widget: string
+                hint: >-
+                  Même numéro au format international sans espaces : +33626822334.
+                  Sert au lien « tel: » sur téléphone.
+          - name: horaires
+            label: Horaires
+            widget: object
+            fields:
+              - name: jours
+                label: Jours
+                widget: list
+                summary: "{{fields.jour}} — {{fields.ferme | ternary('fermé', 'ouvert')}}"
+                fields:
+                  - name: jour
+                    label: Jour
+                    widget: string
+                  - name: ferme
+                    label: Fermé ce jour-là
+                    widget: boolean
+                    default: false
+                  - name: creneaux
+                    label: Créneaux
+                    widget: list
+                    field: { name: creneau, label: Créneau, widget: string }
+                    hint: >-
+                      Un créneau par entrée, séparés par « · » sur le site,
+                      ex. « 10 h – 12 h 30 ». Pour un jour fermé, une seule
+                      entrée « fermé ».
+              - name: note
+                label: Note sous le tableau
+                widget: list
+                field: { name: ligne, label: Ligne, widget: string }
+                required: false
+          - name: carte
+            label: Carte (venir au centre)
+            widget: object
+            fields:
+              - { name: lat, label: Latitude, widget: number, value_type: float, step: 0.0000001 }
+              - { name: lon, label: Longitude, widget: number, value_type: float, step: 0.0000001 }
+              - { name: zoom, label: Zoom, widget: number, value_type: int, min: 1, max: 18 }
+              - { name: titre, label: Adresse affichée sur l'épingle, widget: string }
+              - name: lien_itineraire
+                label: Lien d'itinéraire
+                widget: string
+                hint: URL du lien « Ouvrir la carte ».
+          - name: formulaire
+            label: Formulaire
+            widget: object
+            fields:
+              - name: formspree
+                label: Endpoint Formspree
+                widget: string
+                hint: >-
+                  Ne changer que si le compte change. L'identifiant est la partie
+                  après https://formspree.io/f/.
+
 # Collections volontairement ABSENTES (voir cpo-a83) :
 #  - collection  : générée par tools/import-collection.py (3 779 fichiers)
 #  - data/collection.json : 514 Ko, 92 % du contenu chargé au démarrage
