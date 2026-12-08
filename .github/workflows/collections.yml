@@ -53,51 +53,57 @@ jobs:
           magick -version | head -1
 
       # --- récupération des sources -----------------------------------------
-      # On télécharge les originaux dans un dossier de travail : ils ne sont
+      # Les originaux sont téléchargés dans un dossier de travail : ils ne sont
       # jamais ajoutés au dépôt (le job ne fait de `git add` que sur les
-      # dérivées, plus bas).
-      - name: Télécharger les collections depuis le SFTP
+      # dérivées, plus bas). Un fichier déjà présent et de même taille n'est pas
+      # retéléchargé, pour ne pas re-payer 1,5 Go à chaque run.
+      - name: Télécharger les collections (FTP)
         env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_USER: ${{ secrets.SFTP_USER }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          SFTP_PATH: ${{ secrets.SFTP_PATH }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PATH: ${{ secrets.FTP_PATH }}
         run: |
           set -eux
-          python3 -m pip install --quiet paramiko
           python3 - <<'PY'
-          import os, stat, paramiko
+          import ftplib, os
 
-          host = os.environ["SFTP_HOST"]
-          user = os.environ["SFTP_USER"]
-          pwd = os.environ["SFTP_PASSWORD"]
-          remote = os.environ.get("SFTP_PATH") or "collections"
+          host = os.environ["FTP_HOST"]
+          user = os.environ["FTP_USER"]
+          pwd = os.environ["FTP_PASSWORD"]
+          remote = os.environ.get("FTP_PATH") or "/collections"
           local = "/tmp/collections-src"
+          exts = (".jpg", ".jpeg", ".png")
 
-          transport = paramiko.Transport((host, 22))
-          transport.connect(username=user, password=pwd)
-          sftp = paramiko.SFTPClient.from_transport(transport)
+          ftp = ftplib.FTP(host, timeout=120)
+          ftp.login(user, pwd)
+          ftp.voidcmd("TYPE I")
 
-          def fetch(rdir, ldir):
+          n = 0
+          for theme in ftp.nlst(remote):
+              name = theme.rstrip("/").rsplit("/", 1)[-1]
+              ldir = os.path.join(local, name)
               os.makedirs(ldir, exist_ok=True)
-              for entry in sftp.listdir_attr(rdir):
-                  rpath = f"{rdir}/{entry.filename}"
-                  lpath = os.path.join(ldir, entry.filename)
-                  if stat.S_ISDIR(entry.st_mode):
-                      fetch(rpath, lpath)
-                  else:
-                      if entry.filename.startswith("."):
+              ftp.cwd(f"{remote}/{name}")
+              for fn in ftp.nlst():
+                  base = fn.rsplit("/", 1)[-1]
+                  if not base.lower().endswith(exts):
+                      continue
+                  lpath = os.path.join(ldir, base)
+                  try:
+                      if os.path.getsize(lpath) == ftp.size(base):
+                          n += 1
                           continue
-                      sftp.get(rpath, lpath)
+                  except OSError:
+                      pass
+                  with open(lpath, "wb") as fh:
+                      ftp.retrbinary(f"RETR {base}", fh.write, blocksize=1 << 20)
+                  n += 1
 
-          fetch(remote, local)
-          sftp.close()
-          transport.close()
-
-          n = sum(len(files) for _, _, files in os.walk(local))
+          ftp.quit()
           print(f"{n} fichiers téléchargés dans {local}")
           if n == 0:
-              raise SystemExit("aucun fichier sur le SFTP : rien à importer")
+              raise SystemExit("aucun fichier sur le FTP : rien à importer")
           PY
 
       # --- génération --------------------------------------------------------
