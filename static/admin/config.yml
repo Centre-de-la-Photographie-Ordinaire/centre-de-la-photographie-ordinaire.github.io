@@ -278,6 +278,47 @@ collections:
                   Ne changer que si le compte change. L'identifiant est la partie
                   après https://formspree.io/f/.
 
+  # -------------------------------------------------------------------------
+  # Objet — les textes de la page. Rendu par layouts/objet/single.html ; la
+  # photo principale et le montage des panneaux restent du code.
+  # -------------------------------------------------------------------------
+  - name: objet
+    label: Page « objet »
+    files:
+      - name: objet
+        label: Textes de la page objet
+        file: /data/objet.json
+        format: json
+        fields:
+          - name: intro
+            label: Texte d'introduction (colonne de gauche)
+            widget: list
+            field: { name: paragraphe, label: Paragraphe, widget: text }
+            hint: >-
+              Un paragraphe par entrée, affichés dans cet ordre. Les espaces
+              insécables des guillemets et des grands nombres sont déjà dans le
+              texte ; ne pas les remplacer par des espaces ordinaires.
+          - name: mention_bicentenaire
+            label: Mention sous le texte (label Bicentenaire)
+            widget: text
+            required: false
+            hint: >-
+              Affichée en petit sous un filet. Laisser vide pour la faire
+              disparaître de la page.
+          - name: panneau_photographie_ordinaire
+            label: Panneau « la photographie ordinaire »
+            widget: object
+            hint: Le panneau qui s'ouvre en haut à droite depuis le bouton jaune.
+            fields:
+              - name: titre
+                label: Titre du panneau
+                widget: string
+              - name: paragraphes
+                label: Texte du panneau
+                widget: list
+                field: { name: paragraphe, label: Paragraphe, widget: text }
+                hint: Un paragraphe par entrée.
+
 # Collections volontairement ABSENTES (voir cpo-a83) :
 #  - collection  : générée par tools/import-collection.py (3 779 fichiers)
 #  - data/collection.json : 514 Ko, 92 % du contenu chargé au démarrage

@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{- /* Page /objet/. Les textes viennent de data/objet.json : les cinq
+       paragraphes d'introduction, la mention Bicentenaire et les sept
+       paragraphes du panneau « la photographie ordinaire ». C'est tout ce qu'un
+       éditeur a à changer ici. La colonne image, le <picture>/srcset et le
+       montage des <dialog> restent du code : ils portent la mise en page.
+
+       Les espaces insécables (autour des guillemets, dans « 3 000 000 ») sont
+       dans la donnée (U+00A0), pas des &nbsp; : elles survivent donc à
+       l'édition dans le CMS. */ -}}
+{{- $o := site.Data.objet -}}
+<main class="main">
+<div class="objet-layout">
+<div class="objet-col-texte">
+{{- range $o.intro }}
+<p>{{ . }}</p>
+{{- end }}
+{{- with $o.mention_bicentenaire }}
+<div class="objet-partenaires">
+<p class="mention-bicentenaire">{{ . }}</p>
+</div>
+{{- end }}
+</div>
+
+<div class="objet-col-image">
+<figure class="objet-image-principale">
+<picture>
+<source srcset="{{ "images/bloc_objet.webp" | relURL }}" type="image/webp">
+<img src="{{ "images/bloc_objet.jpg" | relURL }}" alt="Photographies de la collection — visuel du bicentenaire de la photographie" width="1400" height="1133" loading="eager" decoding="async">
+</picture>
+</figure>
+
+<ul class="objet-liens">
+<li><button type="button" class="objet-lien" data-dialog="panneau-photographie-ordinaire" aria-expanded="false" aria-controls="panneau-photographie-ordinaire"><span class="objet-lien-icone" aria-hidden="true"></span><span class="objet-lien-texte">la photographie ordinaire</span></button></li>
+
+</ul>
+</div>
+</div>
+
+<dialog class="objet-dialog" id="panneau-photographie-ordinaire" aria-labelledby="panneau-photographie-ordinaire-titre">
+<div class="objet-dialog-entete">
+<h2 class="objet-dialog-titre" id="panneau-photographie-ordinaire-titre">{{ $o.panneau_photographie_ordinaire.titre }}</h2>
+<button type="button" class="objet-dialog-fermer" data-dialog-close aria-label="Fermer">&times;</button>
+</div>
+<div class="objet-dialog-corps">
+{{- range $o.panneau_photographie_ordinaire.paragraphes }}
+<p>{{ . }}</p>
+{{- end }}
+</div>
+</dialog>
+
+{{/* {{< dialog-script >}} — inclut le script commun des <dialog>
+     « haut-droite » (partials/dialog-script.html) depuis une page en Markdown. */}}
+{{ partial "dialog-script.html" . }}
+
+{{ end }}
