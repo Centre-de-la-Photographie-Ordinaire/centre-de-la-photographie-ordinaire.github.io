@@ -243,19 +243,6 @@ body {
   .logo-partenaires, .logo-ministere { flex-wrap: wrap; }
 }
 
-/* vidéo placeholder */
-.video-ph { margin: 1.4em 0; }
-.video-cadre {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  border: 1px dashed rgba(245, 239, 228, 0.4);
-  font-size: 2rem;
-  color: var(--dim);
-}
-.video-ph figcaption { margin-top: 0.6rem; color: var(--dim); font-size: 0.88rem; }
-
 /* ===== page 5 — expositions : image fixe à gauche + liste à droite + popover visuel =====
    (retour client 2026-10-19 : le visuel de gauche reste FIXE ; au clic sur une
    expo, son visuel APPARAÎT en popover et se REFERME au clic ailleurs) */
@@ -444,10 +431,9 @@ body {
 }
 .objet-col-texte { display: flex; flex-direction: column; gap: 1.1rem; line-height: 1.7; }
 .objet-col-texte p { margin: 0; }
-/* coupure de ligne dans la première phrase (cpo-404) : « … abrite la
-   collection : » se termine sur sa propre ligne, les chiffres ouvrent la
-   suivante. Le <br> du HTML fait la coupure. */
-.objet-ligne-titre { display: inline; }
+/* (le séparateur .objet-ligne-titre et son <br /> ont été retirés en 2026-12 :
+   la première phrase ne porte plus les chiffres, il n'y a plus de coupure à
+   forcer.) */
 /* mention Bicentenaire : dans la colonne de texte de /objet/, sous les
    paragraphes (retour client 2026-11-13 — elle était en pied de page). Le
    filet la sépare du texte ; plus de grande marge haute ni de marge basse,
@@ -638,44 +624,9 @@ body {
 .objet-dialog-agrandir-ico { font-size: 0.9rem; line-height: 1; }
 .objet-dialog-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
 
-/* cadre du lecteur : 16/9, sans filet pointillé une fois la vidéo en place */
-.objet-dialog-corps .video-cadre {
-  aspect-ratio: 16 / 9;
-  border: 0;
-  background: #000;
-  overflow: hidden;
-}
-.video-interview {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #000;
-}
-.objet-dialog-video .video-ph { margin: 0; }
-.objet-dialog-video figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.76rem;
-  line-height: 1.4;
-  color: rgba(0, 0, 0, 0.7);
-}
-
-/* --- panneau vidéo agrandi ---------------------------------------------- */
-.objet-dialog-video.est-agrandi {
-  width: min(46rem, calc(100vw - 1.8rem));
-  max-width: min(46rem, calc(100vw - 1.8rem));
-  max-height: calc(100vh - 1.8rem);
-}
-@media (max-width: 640px) {
-  /* sur petit écran, « agrandir » occupe toute la largeur disponible */
-  .objet-dialog-video.est-agrandi {
-    width: calc(100vw - 1.8rem);
-    max-width: calc(100vw - 1.8rem);
-  }
-}
-
-/* à 300px de large, le panneau reste étroit sur grand écran : on garde la
-   même largeur sur tous les écrans (aucune variante élargie). */
+/* (les règles du lecteur vidéo du panneau « interview » — .objet-dialog-corps
+   .video-cadre, .video-interview, .objet-dialog-video — ont été retirées en
+   2026-12 avec le lien vers l'interview.) */
 
 .objet-col-image { margin: 0; }
 .objet-image-principale { margin: 0; }
