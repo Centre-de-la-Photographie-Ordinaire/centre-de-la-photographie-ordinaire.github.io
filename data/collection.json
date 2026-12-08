@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-18T08:19:14Z",
- "source": "/home/alx/org/projects/professional/commundesmortels/répertoire",
- "total_images": 944,
+ "generated": "2026-12-08T17:48:42Z",
+ "source": "/tmp/collections-src",
+ "total_images": 941,
  "widths": [
   480,
   960,
@@ -8148,7 +8148,7 @@
   {
    "slug": "dommage",
    "name": "dommage",
-   "count": 45,
+   "count": 44,
    "source_dir": "dommage",
    "images": [
     {
@@ -8277,7 +8277,7 @@
      "large": "dommage/dommage-05-2000.webp"
     },
     {
-     "source": "img790.tif",
+     "source": "img867.jpg",
      "sources": [
       {
        "w": 480,
@@ -8302,7 +8302,7 @@
      "large": "dommage/dommage-06-2000.webp"
     },
     {
-     "source": "img867.jpg",
+     "source": "img869.jpg",
      "sources": [
       {
        "w": 480,
@@ -8327,7 +8327,7 @@
      "large": "dommage/dommage-07-2000.webp"
     },
     {
-     "source": "img869.jpg",
+     "source": "img871.jpg",
      "sources": [
       {
        "w": 480,
@@ -8352,7 +8352,7 @@
      "large": "dommage/dommage-08-2000.webp"
     },
     {
-     "source": "img871.jpg",
+     "source": "img872.jpg",
      "sources": [
       {
        "w": 480,
@@ -8377,7 +8377,7 @@
      "large": "dommage/dommage-09-2000.webp"
     },
     {
-     "source": "img872.jpg",
+     "source": "img876.jpg",
      "sources": [
       {
        "w": 480,
@@ -8402,7 +8402,7 @@
      "large": "dommage/dommage-10-2000.webp"
     },
     {
-     "source": "img876.jpg",
+     "source": "img877.jpg",
      "sources": [
       {
        "w": 480,
@@ -8427,7 +8427,7 @@
      "large": "dommage/dommage-11-2000.webp"
     },
     {
-     "source": "img877.jpg",
+     "source": "img880.jpg",
      "sources": [
       {
        "w": 480,
@@ -8452,7 +8452,7 @@
      "large": "dommage/dommage-12-2000.webp"
     },
     {
-     "source": "img880.jpg",
+     "source": "img885.jpg",
      "sources": [
       {
        "w": 480,
@@ -8477,7 +8477,7 @@
      "large": "dommage/dommage-13-2000.webp"
     },
     {
-     "source": "img885.jpg",
+     "source": "img888.jpg",
      "sources": [
       {
        "w": 480,
@@ -8502,7 +8502,7 @@
      "large": "dommage/dommage-14-2000.webp"
     },
     {
-     "source": "img888.jpg",
+     "source": "img889.jpg",
      "sources": [
       {
        "w": 480,
@@ -8527,7 +8527,7 @@
      "large": "dommage/dommage-15-2000.webp"
     },
     {
-     "source": "img889.jpg",
+     "source": "img890.jpg",
      "sources": [
       {
        "w": 480,
@@ -8552,7 +8552,7 @@
      "large": "dommage/dommage-16-2000.webp"
     },
     {
-     "source": "img890.jpg",
+     "source": "img891.jpg",
      "sources": [
       {
        "w": 480,
@@ -8577,7 +8577,7 @@
      "large": "dommage/dommage-17-2000.webp"
     },
     {
-     "source": "img891.jpg",
+     "source": "img892.jpg",
      "sources": [
       {
        "w": 480,
@@ -8602,7 +8602,7 @@
      "large": "dommage/dommage-18-2000.webp"
     },
     {
-     "source": "img892.jpg",
+     "source": "img895.jpg",
      "sources": [
       {
        "w": 480,
@@ -8627,7 +8627,7 @@
      "large": "dommage/dommage-19-2000.webp"
     },
     {
-     "source": "img895.jpg",
+     "source": "img897.jpg",
      "sources": [
       {
        "w": 480,
@@ -8652,7 +8652,7 @@
      "large": "dommage/dommage-20-2000.webp"
     },
     {
-     "source": "img897.jpg",
+     "source": "img898.jpg",
      "sources": [
       {
        "w": 480,
@@ -8677,7 +8677,7 @@
      "large": "dommage/dommage-21-2000.webp"
     },
     {
-     "source": "img898.jpg",
+     "source": "img899.jpg",
      "sources": [
       {
        "w": 480,
@@ -8702,7 +8702,7 @@
      "large": "dommage/dommage-22-2000.webp"
     },
     {
-     "source": "img899.jpg",
+     "source": "img900.jpg",
      "sources": [
       {
        "w": 480,
@@ -8727,7 +8727,7 @@
      "large": "dommage/dommage-23-2000.webp"
     },
     {
-     "source": "img900.jpg",
+     "source": "img901.jpg",
      "sources": [
       {
        "w": 480,
@@ -8752,7 +8752,7 @@
      "large": "dommage/dommage-24-2000.webp"
     },
     {
-     "source": "img901.jpg",
+     "source": "img902.jpg",
      "sources": [
       {
        "w": 480,
@@ -8777,7 +8777,7 @@
      "large": "dommage/dommage-25-2000.webp"
     },
     {
-     "source": "img902.jpg",
+     "source": "img903.jpg",
      "sources": [
       {
        "w": 480,
@@ -8802,7 +8802,7 @@
      "large": "dommage/dommage-26-2000.webp"
     },
     {
-     "source": "img903.jpg",
+     "source": "img904.jpg",
      "sources": [
       {
        "w": 480,
@@ -8827,7 +8827,7 @@
      "large": "dommage/dommage-27-2000.webp"
     },
     {
-     "source": "img904.jpg",
+     "source": "img907.jpg",
      "sources": [
       {
        "w": 480,
@@ -8852,7 +8852,7 @@
      "large": "dommage/dommage-28-2000.webp"
     },
     {
-     "source": "img907.jpg",
+     "source": "img909.jpg",
      "sources": [
       {
        "w": 480,
@@ -8877,7 +8877,7 @@
      "large": "dommage/dommage-29-2000.webp"
     },
     {
-     "source": "img909.jpg",
+     "source": "img911.jpg",
      "sources": [
       {
        "w": 480,
@@ -8902,7 +8902,7 @@
      "large": "dommage/dommage-30-2000.webp"
     },
     {
-     "source": "img911.jpg",
+     "source": "img912.jpg",
      "sources": [
       {
        "w": 480,
@@ -8927,7 +8927,7 @@
      "large": "dommage/dommage-31-2000.webp"
     },
     {
-     "source": "img912.jpg",
+     "source": "img913.jpg",
      "sources": [
       {
        "w": 480,
@@ -8952,7 +8952,7 @@
      "large": "dommage/dommage-32-2000.webp"
     },
     {
-     "source": "img913.jpg",
+     "source": "img914.jpg",
      "sources": [
       {
        "w": 480,
@@ -8977,7 +8977,7 @@
      "large": "dommage/dommage-33-2000.webp"
     },
     {
-     "source": "img914.jpg",
+     "source": "img915.jpg",
      "sources": [
       {
        "w": 480,
@@ -9002,7 +9002,7 @@
      "large": "dommage/dommage-34-2000.webp"
     },
     {
-     "source": "img915.jpg",
+     "source": "img916.jpg",
      "sources": [
       {
        "w": 480,
@@ -9027,7 +9027,7 @@
      "large": "dommage/dommage-35-2000.webp"
     },
     {
-     "source": "img916.jpg",
+     "source": "img917.jpg",
      "sources": [
       {
        "w": 480,
@@ -9052,7 +9052,7 @@
      "large": "dommage/dommage-36-2000.webp"
     },
     {
-     "source": "img917.jpg",
+     "source": "img919.jpg",
      "sources": [
       {
        "w": 480,
@@ -9077,7 +9077,7 @@
      "large": "dommage/dommage-37-2000.webp"
     },
     {
-     "source": "img919.jpg",
+     "source": "img920.jpg",
      "sources": [
       {
        "w": 480,
@@ -9102,7 +9102,7 @@
      "large": "dommage/dommage-38-2000.webp"
     },
     {
-     "source": "img920.jpg",
+     "source": "img921.jpg",
      "sources": [
       {
        "w": 480,
@@ -9127,7 +9127,7 @@
      "large": "dommage/dommage-39-2000.webp"
     },
     {
-     "source": "img921.jpg",
+     "source": "img922.jpg",
      "sources": [
       {
        "w": 480,
@@ -9152,7 +9152,7 @@
      "large": "dommage/dommage-40-2000.webp"
     },
     {
-     "source": "img922.jpg",
+     "source": "img923.jpg",
      "sources": [
       {
        "w": 480,
@@ -9177,7 +9177,7 @@
      "large": "dommage/dommage-41-2000.webp"
     },
     {
-     "source": "img923.jpg",
+     "source": "img924.jpg",
      "sources": [
       {
        "w": 480,
@@ -9202,7 +9202,7 @@
      "large": "dommage/dommage-42-2000.webp"
     },
     {
-     "source": "img924.jpg",
+     "source": "img925.jpg",
      "sources": [
       {
        "w": 480,
@@ -9227,7 +9227,7 @@
      "large": "dommage/dommage-43-2000.webp"
     },
     {
-     "source": "img925.jpg",
+     "source": "img930 (2).jpg",
      "sources": [
       {
        "w": 480,
@@ -9250,31 +9250,6 @@
      "h": 1500,
      "thumb": "dommage/dommage-44-480.webp",
      "large": "dommage/dommage-44-2000.webp"
-    },
-    {
-     "source": "img930 (2).jpg",
-     "sources": [
-      {
-       "w": 480,
-       "file": "dommage/dommage-45-480.webp"
-      },
-      {
-       "w": 960,
-       "file": "dommage/dommage-45-960.webp"
-      },
-      {
-       "w": 1440,
-       "file": "dommage/dommage-45-1440.webp"
-      },
-      {
-       "w": 2000,
-       "file": "dommage/dommage-45-2000.webp"
-      }
-     ],
-     "w": 2000,
-     "h": 1500,
-     "thumb": "dommage/dommage-45-480.webp",
-     "large": "dommage/dommage-45-2000.webp"
     }
    ]
   },
@@ -9897,7 +9872,7 @@
   {
    "slug": "flou",
    "name": "flou",
-   "count": 18,
+   "count": 17,
    "source_dir": "flou",
    "images": [
     {
@@ -9951,7 +9926,7 @@
      "large": "flou/flou-02-2000.webp"
     },
     {
-     "source": "20250824_214353.psd",
+     "source": "img054.jpg",
      "sources": [
       {
        "w": 480,
@@ -9976,7 +9951,7 @@
      "large": "flou/flou-03-2000.webp"
     },
     {
-     "source": "img054.jpg",
+     "source": "img063.jpg",
      "sources": [
       {
        "w": 480,
@@ -10001,7 +9976,7 @@
      "large": "flou/flou-04-2000.webp"
     },
     {
-     "source": "img063.jpg",
+     "source": "img065.jpg",
      "sources": [
       {
        "w": 480,
@@ -10026,7 +10001,7 @@
      "large": "flou/flou-05-2000.webp"
     },
     {
-     "source": "img065.jpg",
+     "source": "img088.jpg",
      "sources": [
       {
        "w": 480,
@@ -10051,7 +10026,7 @@
      "large": "flou/flou-06-2000.webp"
     },
     {
-     "source": "img088.jpg",
+     "source": "img089.jpg",
      "sources": [
       {
        "w": 480,
@@ -10076,7 +10051,7 @@
      "large": "flou/flou-07-2000.webp"
     },
     {
-     "source": "img089.jpg",
+     "source": "img090.jpg",
      "sources": [
       {
        "w": 480,
@@ -10101,7 +10076,7 @@
      "large": "flou/flou-08-2000.webp"
     },
     {
-     "source": "img090.jpg",
+     "source": "img091.jpg",
      "sources": [
       {
        "w": 480,
@@ -10126,7 +10101,7 @@
      "large": "flou/flou-09-2000.webp"
     },
     {
-     "source": "img091.jpg",
+     "source": "img092.jpg",
      "sources": [
       {
        "w": 480,
@@ -10151,7 +10126,7 @@
      "large": "flou/flou-10-2000.webp"
     },
     {
-     "source": "img092.jpg",
+     "source": "img093.jpg",
      "sources": [
       {
        "w": 480,
@@ -10176,7 +10151,7 @@
      "large": "flou/flou-11-2000.webp"
     },
     {
-     "source": "img093.jpg",
+     "source": "img094.jpg",
      "sources": [
       {
        "w": 480,
@@ -10201,7 +10176,7 @@
      "large": "flou/flou-12-2000.webp"
     },
     {
-     "source": "img094.jpg",
+     "source": "img095.jpg",
      "sources": [
       {
        "w": 480,
@@ -10226,7 +10201,7 @@
      "large": "flou/flou-13-2000.webp"
     },
     {
-     "source": "img095.jpg",
+     "source": "img281.jpg",
      "sources": [
       {
        "w": 480,
@@ -10251,7 +10226,7 @@
      "large": "flou/flou-14-2000.webp"
     },
     {
-     "source": "img281.jpg",
+     "source": "img503.jpg",
      "sources": [
       {
        "w": 480,
@@ -10276,7 +10251,7 @@
      "large": "flou/flou-15-2000.webp"
     },
     {
-     "source": "img503.jpg",
+     "source": "img765.jpg",
      "sources": [
       {
        "w": 480,
@@ -10301,7 +10276,7 @@
      "large": "flou/flou-16-2000.webp"
     },
     {
-     "source": "img765.jpg",
+     "source": "img817.jpg",
      "sources": [
       {
        "w": 480,
@@ -10324,31 +10299,6 @@
      "h": 1500,
      "thumb": "flou/flou-17-480.webp",
      "large": "flou/flou-17-2000.webp"
-    },
-    {
-     "source": "img817.jpg",
-     "sources": [
-      {
-       "w": 480,
-       "file": "flou/flou-18-480.webp"
-      },
-      {
-       "w": 960,
-       "file": "flou/flou-18-960.webp"
-      },
-      {
-       "w": 1440,
-       "file": "flou/flou-18-1440.webp"
-      },
-      {
-       "w": 2000,
-       "file": "flou/flou-18-2000.webp"
-      }
-     ],
-     "w": 2000,
-     "h": 1500,
-     "thumb": "flou/flou-18-480.webp",
-     "large": "flou/flou-18-2000.webp"
     }
    ]
   },
@@ -20664,7 +20614,7 @@
   {
    "slug": "sur-le-vif",
    "name": "sur le vif",
-   "count": 22,
+   "count": 21,
    "source_dir": "sur le vif",
    "images": [
     {
@@ -20968,7 +20918,7 @@
      "large": "sur-le-vif/sur-le-vif-12-2000.webp"
     },
     {
-     "source": "img197.psd",
+     "source": "img198.jpg",
      "sources": [
       {
        "w": 480,
@@ -20993,7 +20943,7 @@
      "large": "sur-le-vif/sur-le-vif-13-2000.webp"
     },
     {
-     "source": "img198.jpg",
+     "source": "img199.jpg",
      "sources": [
       {
        "w": 480,
@@ -21018,7 +20968,7 @@
      "large": "sur-le-vif/sur-le-vif-14-2000.webp"
     },
     {
-     "source": "img199.jpg",
+     "source": "img200.jpg",
      "sources": [
       {
        "w": 480,
@@ -21043,7 +20993,7 @@
      "large": "sur-le-vif/sur-le-vif-15-2000.webp"
     },
     {
-     "source": "img200.jpg",
+     "source": "img201.jpg",
      "sources": [
       {
        "w": 480,
@@ -21068,7 +21018,7 @@
      "large": "sur-le-vif/sur-le-vif-16-2000.webp"
     },
     {
-     "source": "img201.jpg",
+     "source": "img202.jpg",
      "sources": [
       {
        "w": 480,
@@ -21093,7 +21043,7 @@
      "large": "sur-le-vif/sur-le-vif-17-2000.webp"
     },
     {
-     "source": "img202.jpg",
+     "source": "img203.jpg",
      "sources": [
       {
        "w": 480,
@@ -21118,7 +21068,7 @@
      "large": "sur-le-vif/sur-le-vif-18-2000.webp"
     },
     {
-     "source": "img203.jpg",
+     "source": "img204.jpg",
      "sources": [
       {
        "w": 480,
@@ -21143,7 +21093,7 @@
      "large": "sur-le-vif/sur-le-vif-19-2000.webp"
     },
     {
-     "source": "img204.jpg",
+     "source": "img205.jpg",
      "sources": [
       {
        "w": 480,
@@ -21168,7 +21118,7 @@
      "large": "sur-le-vif/sur-le-vif-20-2000.webp"
     },
     {
-     "source": "img205.jpg",
+     "source": "img551.jpg",
      "sources": [
       {
        "w": 480,
@@ -21191,31 +21141,6 @@
      "h": 1500,
      "thumb": "sur-le-vif/sur-le-vif-21-480.webp",
      "large": "sur-le-vif/sur-le-vif-21-2000.webp"
-    },
-    {
-     "source": "img551.jpg",
-     "sources": [
-      {
-       "w": 480,
-       "file": "sur-le-vif/sur-le-vif-22-480.webp"
-      },
-      {
-       "w": 960,
-       "file": "sur-le-vif/sur-le-vif-22-960.webp"
-      },
-      {
-       "w": 1440,
-       "file": "sur-le-vif/sur-le-vif-22-1440.webp"
-      },
-      {
-       "w": 2000,
-       "file": "sur-le-vif/sur-le-vif-22-2000.webp"
-      }
-     ],
-     "w": 2000,
-     "h": 1500,
-     "thumb": "sur-le-vif/sur-le-vif-22-480.webp",
-     "large": "sur-le-vif/sur-le-vif-22-2000.webp"
     }
    ]
   },
