@@ -22,12 +22,24 @@
   {{- errorf "collection : data/collection.json manquant ou illisible — lancer tools/import-collection.py" -}}
 {{- end -}}
 
+{{- /* Surcharges éditoriales (cpo-fhd) : data/collection-textes/<slug>.json permet
+       de renommer un thème et/ou d'ajouter un texte de présentation, un fichier
+       par thème. Ce dossier est DISTINCT de data/collection.json, que
+       tools/import-collection.py réécrit en entier : le générateur ne touche
+       jamais aux surcharges, les deux auteurs ne se marchent donc pas dessus.
+       Nom vide => on garde le nom généré. */ -}}
+{{- $textes := index site.Data "collection-textes" | default dict -}}
 <div class="collection-list" data-collection-list>
   {{- range $data.collections }}
+  {{- $sur := index $textes .slug | default dict -}}
+  {{- $nom := $sur.nom | default .name -}}
   <details class="collection-item" id="{{ .slug }}" data-collection="{{ .slug }}" data-count="{{ .count }}">
     <summary>
-      <span class="collection-nom">{{ .name }}</span>
+      <span class="collection-nom">{{ $nom }}</span>
     </summary>
+    {{- with $sur.texte }}
+    <p class="collection-texte">{{ . | safeHTML }}</p>
+    {{- end }}
 
     <div class="galerie" data-galerie hidden>
       <figure class="galerie-vue" data-galerie-vue>
