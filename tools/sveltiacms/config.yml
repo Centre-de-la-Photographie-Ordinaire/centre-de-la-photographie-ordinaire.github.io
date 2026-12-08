@@ -29,9 +29,11 @@ logo_url: https://www.centredelaphotographieordinaire.fr/images/logo-cpo-horizon
 media_folder: /static/images
 public_folder: /images
 
-# Les affiches PDF de l'agenda vivent dans /static/documents. Ce n'est PAS une
-# media_library (celles-ci ne désignent que des services cloud) : on la déclare
-# au niveau de la collection agenda, quand elle deviendra éditable (cpo-092).
+# Les affiches PDF de l'agenda vivent dans /static/images/documents/agenda :
+# sous media_folder, et non dans /static/documents, pour que le widget `file`
+# du champ pdf puisse résoudre le fichier et afficher son nom (cpo-f5f).
+# Les déplacer hors de media_folder rendrait l'aperçu muet, comme les visuels
+# l'étaient avant correction.
 
 # Format de sortie : YAML, 2 espaces, pas de repliement de ligne (défaut).
 # NE PAS changer sans relire tout le contenu : le front matter existant est en
@@ -157,7 +159,7 @@ collections:
   #
   # CE QUI RESTE HORS CMS, VOLONTAIREMENT :
   #  - les affiches 600/1000 px (images/agenda/<slug>-600|1000.jpg) et les PDF
-  #    (documents/agenda/<slug>.pdf) sont produits par tools/build-agenda.sh ;
+  #    (images/documents/agenda/<slug>.pdf) sont produits par tools/build-agenda.sh ;
   #  - le champ « slug » est en lecture seule : il sert à la fois de nom
   #    d'affiche, de nom de PDF et d'ancre de panneau (#agenda-panneau-<slug>).
   #    Le renommer casserait les trois.
@@ -200,7 +202,7 @@ collections:
         pattern: ['^[a-z0-9-]+$', 'minuscules, chiffres et tirets uniquement']
         hint: >-
           NE PAS MODIFIER. Sert de nom d'affiche (images/agenda/<slug>-600.jpg
-          et -1000.jpg), de nom de PDF (documents/agenda/<slug>.pdf) et d'ancre
+          et -1000.jpg), de nom de PDF (images/documents/agenda/<slug>.pdf) et d'ancre
           de panneau. Le changer casse les trois à la fois.
       - name: titre
         label: Titre affiché
@@ -232,12 +234,13 @@ collections:
         widget: string
         hint: Décrit l'image ou l'affiche pour les lecteurs d'écran.
       - name: pdf
-        label: Nom du PDF de l'affiche
-        widget: string
+        label: PDF de l'affiche
+        widget: file
         required: false
         hint: >-
-          Nom de fichier seul, ex. « cest-une-femme.pdf » (rangé dans
-          documents/agenda/). Laisser vide pour masquer le lien.
+          Laisser vide pour masquer le lien de téléchargement. Le fichier vit
+          dans images/documents/agenda/ ; le chemin enregistré commence par
+          /images, comme pour les visuels.
       - name: texte
         label: Texte du panneau
         widget: list

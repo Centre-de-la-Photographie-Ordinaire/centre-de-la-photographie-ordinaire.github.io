@@ -54,7 +54,7 @@ comportement du premier enregistrement.
 | quoi | par quel script |
 |---|---|
 | `data/collection.json` + `static/collection/` (3 779 fichiers) | `tools/import-collection.py` |
-| `static/images/agenda/*.jpg` + `static/documents/agenda/*.pdf` | `tools/build-agenda.sh` |
+| `static/images/agenda/*.jpg` + `static/images/documents/agenda/*.pdf` | `tools/build-agenda.sh` |
 | `static/diaporama/images/` | `tools/build-diaporama.sh` |
 
 Les trois scripts lisent un répertoire de fichiers source **hors du dépôt**

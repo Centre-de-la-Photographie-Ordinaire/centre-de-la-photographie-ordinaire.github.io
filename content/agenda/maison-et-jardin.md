@@ -6,7 +6,7 @@ slug: "maison-et-jardin"
 titre: "Maison et Jardin"
 periode: "Du 27 Novembre au 9 Janvier 2026"
 alt: "Maison et Jardin"
-pdf: "maison-et-jardin.pdf"
+pdf: "/images/documents/agenda/maison-et-jardin.pdf"
 texte:
   - "Maison et Jardin"
   - "Maisons et jardins, du pavillon au manoir, du potager au parc : à chacun son chez-soi."
