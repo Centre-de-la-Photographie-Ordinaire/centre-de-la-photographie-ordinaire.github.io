@@ -319,6 +319,74 @@ collections:
                 field: { name: paragraphe, label: Paragraphe, widget: text }
                 hint: Un paragraphe par entrée.
 
+  # -------------------------------------------------------------------------
+  # Missions — l'introduction, les quatre missions et les deux panneaux.
+  # Rendu par layouts/missions/single.html. La bascule 3D et le montage des
+  # <dialog> restent du code ; les numéros de carte/panneau sont dérivés du
+  # champ « numero », donc rien ne peut se désynchroniser.
+  # -------------------------------------------------------------------------
+  - name: missions
+    label: Page « missions »
+    files:
+      - name: missions
+        label: Textes de la page missions
+        file: /data/missions.json
+        format: json
+        fields:
+          - name: intro
+            label: Introduction
+            widget: list
+            field: { name: paragraphe, label: Paragraphe, widget: text }
+          - name: missions
+            label: Missions
+            label_singular: Mission
+            widget: list
+            summary: "{{fields.numero}}. {{fields.titre}}"
+            fields:
+              - name: numero
+                label: Numéro
+                widget: number
+                value_type: int
+                hint: >-
+                  Ordre d'affichage (1 à 4). Sert aussi à lier la carte à son
+                  panneau ; le changer se contente de renuméroter.
+              - name: titre
+                label: Titre de la mission
+                widget: string
+              - name: actions
+                label: Actions
+                widget: list
+                field: { name: action, label: Action, widget: string }
+                hint: Une ligne par action, affichées en liste.
+              - name: lien_libelle
+                label: Libellé du lien (facultatif)
+                widget: string
+                required: false
+                hint: >-
+                  Texte du lien au dos de la carte, qui ouvre le panneau. Laisser
+                  vide s'il n'y a pas de panneau pour cette mission.
+          - name: panneaux
+            label: Panneaux
+            label_singular: Panneau
+            widget: list
+            summary: "{{fields.numero}}. {{fields.titre}}"
+            fields:
+              - name: numero
+                label: Numéro
+                widget: number
+                value_type: int
+                hint: Doit correspondre au numéro de la mission qui ouvre ce panneau.
+              - name: titre
+                label: Titre du panneau
+                widget: string
+              - name: paragraphes
+                label: Texte du panneau
+                widget: list
+                field: { name: paragraphe, label: Paragraphe, widget: text }
+                hint: >-
+                  Un paragraphe par entrée. La mise en forme s'écrit en HTML :
+                  <em>…</em>, et un lien <a href="/collecte/">…</a>.
+
 # Collections volontairement ABSENTES (voir cpo-a83) :
 #  - collection  : générée par tools/import-collection.py (3 779 fichiers)
 #  - data/collection.json : 514 Ko, 92 % du contenu chargé au démarrage

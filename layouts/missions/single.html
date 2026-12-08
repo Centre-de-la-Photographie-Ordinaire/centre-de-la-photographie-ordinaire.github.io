@@ -1,0 +1,142 @@
+{{ define "main" }}
+{{- /* Page /missions/. L'introduction, les quatre missions (titre + liste
+       d'actions + libellé du lien) et les deux panneaux viennent de
+       data/missions.json. La bascule 3D des cartes, le bouton-favicon et le
+       montage des <dialog> restent du code : ce sont eux qui portent l'effet.
+
+       Les numéros (data-mission, id="mission-avant-N" / "mission-detail-N",
+       data-dialog="mission-dialog-N") sont DÉRIVÉS de .numero : renommer une
+       mission dans le CMS ne peut donc pas désynchroniser le JS de la carte. */ -}}
+{{- $m := site.Data.missions -}}
+{{- $favicon := "favicon.png" | relURL -}}
+<main class="main">
+<div class="missions-intro">
+{{- range $m.intro }}
+<p>{{ . }}</p>
+{{- end }}
+</div>
+
+<div class="missions-jaune">
+{{- range $m.missions }}
+  {{- $n := .numero }}
+  <div class="mission-pave card" data-mission="{{ $n }}">
+    <div class="mission-interieur">
+      <div class="mission-face mission-face-avant" id="mission-avant-{{ $n }}">
+        <div class="card-body">
+          <h3 class="card-title">{{ .titre }}</h3>
+          <a href="#" class="btn btn-primary btn-favicon" role="button" data-mission-toggle aria-expanded="false" aria-controls="mission-detail-{{ $n }}" aria-label="voir le détail des actions de la mission {{ $n }}" title="voir le détail des actions"><img class="btn-favicon-ico" src="{{ $favicon }}" alt="" width="180" height="180" decoding="async"><span class="sr-only">voir le détail des actions de la mission {{ $n }}</span></a>
+        </div>
+      </div>
+      <div class="mission-face mission-face-arriere" id="mission-detail-{{ $n }}">
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+            {{- range .actions }}
+            <li>{{ . }}</li>
+            {{- end }}
+            </ul>
+          {{- with .lien_libelle }}
+          <p class="mission-liens"><a href="#" class="mission-lien" data-dialog="mission-dialog-{{ $n }}" aria-expanded="false">{{ . }}<span class="sr-only"> (s'ouvre dans un panneau)</span></a></p>
+          {{- end }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{{- end }}
+</div>
+
+<script>
+/* missions — chaque carte se RETOURNE entre deux faces.
+   Face avant : titre + bouton-favicon (.btn-primary.btn-favicon) → retourne la carte.
+   Face arrière : liste des actions ; un CLIC n'importe où sur la carte
+   (sauf sur un lien, qui doit garder sa fonction) la ramène à sa face avant.
+   La face arrière n'a plus de bouton de retour (demande client 2026-11-09).
+   L'état vit dans la classe .est-retournee ; aria-expanded suit l'état, et la
+   face inactive est rendue inerte (clavier + lecteurs d'écran). */
+(function () {
+var cartes = Array.prototype.slice.call(document.querySelectorAll('.mission-pave'));
+
+function syncCarte(carte) {
+var avant = carte.querySelector('.mission-face-avant');
+var arriere = carte.querySelector('.mission-face-arriere');
+var bAvant = avant.querySelector('.btn-primary');
+var retournee = carte.classList.contains('est-retournee');
+/* seul le bouton « détail » est un déclencheur dépliable ; la face arrière
+   n'a plus de bouton, le retour passe par un clic sur la carte */
+if (bAvant) bAvant.setAttribute('aria-expanded', String(retournee));
+avant.inert = retournee;
+arriere.inert = !retournee;
+arriere.setAttribute('aria-hidden', String(!retournee));
+/* la carte est cliquable quand elle montre sa face arrière */
+carte.classList.toggle('est-cliquable', retournee);
+}
+
+function retourner(carte) {
+/* une seule carte retournée à la fois : quand on en ouvre une, les autres
+   reviennent à leur face avant (pas d'état « à moitié » dans la page) */
+cartes.forEach(function (autre) {
+if (autre !== carte && autre.classList.contains('est-retournee')) {
+autre.classList.remove('est-retournee');
+syncCarte(autre);
+}
+});
+carte.classList.toggle('est-retournee');
+syncCarte(carte);
+/* le focus suit la face qui vient d'apparaître */
+var cible = carte.classList.contains('est-retournee')
+? carte.querySelector('.mission-face-arriere .mission-lien, .mission-face-arriere')
+: carte.querySelector('.mission-face-avant .btn-primary');
+if (cible && cible.focus) cible.focus({ preventScroll: true });
+}
+
+cartes.forEach(function (carte) {
+carte.addEventListener('click', function (e) {
+/* depuis la face avant : seul le bouton-favicon retourne la carte */
+if (!carte.classList.contains('est-retournee')) {
+if (!e.target.closest('.btn-favicon')) return;
+e.preventDefault();
+retourner(carte);
+return;
+}
+/* depuis la face arrière : un clic ramène à la face avant, SAUF sur un lien
+   (il ouvre son panneau, et le script des dialogs stoppe la propagation) */
+if (e.target.closest('a, button')) return;
+retourner(carte);
+});
+
+/* Échap depuis la face arrière : retour à la face avant */
+carte.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && carte.classList.contains('est-retournee')) {
+e.preventDefault();
+retourner(carte);
+}
+});
+
+syncCarte(carte);
+});
+
+})();
+</script>
+
+{{- range $m.panneaux }}
+{{- $n := .numero }}
+<dialog class="objet-dialog" id="mission-dialog-{{ $n }}" aria-labelledby="mission-dialog-{{ $n }}-titre">
+<div class="objet-dialog-entete">
+<h2 class="objet-dialog-titre" id="mission-dialog-{{ $n }}-titre">{{ .titre }}</h2>
+<button type="button" class="objet-dialog-fermer" data-dialog-close aria-label="Fermer">&times;</button>
+</div>
+<div class="objet-dialog-corps">
+{{- range .paragraphes }}
+<p>{{ . | safeHTML }}</p>
+{{- end }}
+</div>
+</dialog>
+{{- end }}
+
+{{/* {{< dialog-script >}} — inclut le script commun des <dialog>
+     « haut-droite » (partials/dialog-script.html) depuis une page en Markdown. */}}
+{{ partial "dialog-script.html" . }}
+
+</main>
+{{ end }}

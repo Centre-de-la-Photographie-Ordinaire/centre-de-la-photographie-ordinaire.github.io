@@ -1,0 +1,70 @@
+{
+ "intro": [
+  "Le parti pris du Centre de la Photographie Ordinaire : proposer aux visiteurs des expositions dans lesquelles ils se reconnaissent, avec des photos comme celles qu'ils prennent et possèdent. Inviter des artistes contemporains à créer, et des chercheurs à travailler, à partir de la collection, pour nous faire regarder autrement ce qui nous est familier. Tenir un lieu d'expérimentation où culture visuelle populaire et art contemporain sont à égalité, et s'enrichissent mutuellement.",
+  "Faire exister ce centre, c'est poser un geste contre l'effacement des photographies ordinaires, contre l'exclusion de certains publics des lieux de culture. Réveiller le regard sur l'ordinaire, c'est restaurer la possibilité de faire entendre les voix du commun des mortels."
+ ],
+ "missions": [
+  {
+   "numero": 1,
+   "titre": "Collecter et sauvegarder les photographies ordinaires, dévoiler la dimension patrimoniale de la collection",
+   "actions": [
+    "Collecte permanente de photos, sans hiérarchie esthétique",
+    "Tri, classement et conservation de la collection",
+    "Expositions de la collection au sein du centre et hors les murs",
+    "Édition et diffusion d'ouvrages"
+   ],
+   "lien_libelle": "donner ses photographies"
+  },
+  {
+   "numero": 2,
+   "titre": "Accueillir des artistes contemporains, faire dialoguer création actuelle et photographie ordinaire d'hier et d'aujourd'hui",
+   "actions": [
+    "Accueil en résidence d'artistes et de commissaires d'exposition",
+    "Production et diffusion des œuvres",
+    "Ouverture du fonds aux chercheurs en anthropologie visuelle, histoire de la photographie, esthétique, sociologie…",
+    "Implication des adhérents et habitants du territoire pour proposer des thèmes de résidence et de recherche"
+   ],
+   "lien_libelle": "en savoir plus sur les résidences"
+  },
+  {
+   "numero": 3,
+   "titre": "Exercer le regard, penser et dire ce que l'on voit",
+   "actions": [
+    "Ateliers d'observation, de classement, de description de photographies",
+    "Interventions sur la photographie, la mémoire, la transmission",
+    "Édition d'ouvrages et de mallettes pédagogiques sur la photo, le regard et le langage",
+    "Formation d'intervenants relais à la conduite d'ateliers d'éducation à l'image"
+   ],
+   "lien_libelle": ""
+  },
+  {
+   "numero": 4,
+   "titre": "Partager des savoir-faire et accompagner la mise en forme d'archives",
+   "actions": [
+    "Ateliers d'apprentissage de pratiques photographiques",
+    "Accompagnement de familles dans la mise en forme et la transmission de mémoires visuelles",
+    "Création de livres photographiques uniques, réalisés à partir de fonds personnels",
+    "Accompagnement des institutions dans la création d'archives à partir de traces dispersées"
+   ],
+   "lien_libelle": ""
+  }
+ ],
+ "panneaux": [
+  {
+   "numero": 1,
+   "titre": "donner ses photographies",
+   "paragraphes": [
+    "Les familles peuvent confier leurs photographies au centre pour qu'elles rejoignent le <em>commun des mortels</em> : la collecte est permanente et sans hiérarchie esthétique.",
+    "<a href=\"/collecte/\">page collecte →</a> — modalités, rendez-vous et permanences."
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "les résidences",
+   "paragraphes": [
+    "Le centre accueille en résidence des artistes et des commissaires d'exposition, et ouvre le fonds aux chercheurs en anthropologie visuelle, histoire de la photographie, esthétique et sociologie.",
+    "<a href=\"/residences/\">page résidences →</a> — appel à projets et accueil en cours."
+   ]
+  }
+ ]
+}
