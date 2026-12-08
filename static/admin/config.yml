@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Configuration Sveltia CMS pour www.centredelaphotographieordinaire.fr
+# Copie de référence : la copie SERVIE est static/admin/config.yml, elle doit
+# être identique à ce fichier (voir README-config.md).
+#
+# CE QUE SVELTIA LIT (mesuré, cpo-rg1) : les entrées de content/ + data/
+# (~40 Ko), l'arborescence (1 appel), et les assets PAR DOSSIER, à la demande.
+# Ce qui coûte cher n'est pas le poids du dépôt (707 Mo d'HISTORIQUE, que le CMS
+# ne lit jamais) mais le nombre de fichiers d'un dossier : static/collection en
+# compte 3 779. D'où la règle : media_folder ne descend JAMAIS jusqu'à ces
+# dossiers.
+
+backend:
+  name: github
+  repo: Centre-de-la-Photographie-Ordinaire/centre-de-la-photographie-ordinaire.github.io
+  branch: main
+
+# La racine est écrite par static/index.html (le diaporama) : Hugo ne rend pas
+# de page d'accueil.
+site_url: https://www.centredelaphotographieordinaire.fr
+display_url: https://www.centredelaphotographieordinaire.fr
+logo_url: https://www.centredelaphotographieordinaire.fr/images/logo-cpo-horizontal.png
+
+# --- médias ----------------------------------------------------------------
+# /static/images et non /static : sinon static/collection (3 779 fichiers) et
+# static/diaporama (231) deviennent des sous-dossiers explorables de l'asset
+# library, et « All Assets » les parcourt. Voir cpo-rg1 / cpo-a83.
+media_folder: /static/images
+public_folder: /images
+
+# Les affiches PDF de l'agenda vivent dans /static/documents. Ce n'est PAS une
+# media_library (celles-ci ne désignent que des services cloud) : on la déclare
+# au niveau de la collection agenda, quand elle deviendra éditable (cpo-092).
+
+# Format de sortie : YAML, 2 espaces, pas de repliement de ligne (défaut).
+# NE PAS changer sans relire tout le contenu : le front matter existant est en
+# YAML avec des valeurs QUOTÉES ("2025"), et layouts/expositions/single.html
+# trie avec sort . "date" "asc" — une date non quotée casserait le tri.
+output:
+  yaml:
+    indent_size: 2
+    indent_sequences: true
+    quote: double
+  omit_empty_optional_fields: true
+
+collections:
+  # -------------------------------------------------------------------------
+  # Expositions — le contenu est déjà piloté par des données : le front matter
+  # « expos: » est une liste d'objets. C'est la collection la plus sûre.
+  # -------------------------------------------------------------------------
+  - name: expositions
+    label: Expositions
+    label_singular: Exposition
+    folder: /content/expositions
+    extension: md
+    format: frontmatter
+    # le corps Markdown de la page est vide et sert au chapeau : on le protège
+    # en lecture seule pour éviter qu'un éditeur n'écrase le layout
+    identifier_field: title
+    preview_path: expositions
+    fields:
+      - name: title
+        label: Titre de la page
+        widget: string
+        hint: Affiché dans le menu (le libellé vient de hugo.toml, ici c'est le titre de page).
+      - name: body
+        label: Chapeau (facultatif)
+        widget: markdown
+        required: false
+      - name: expos
+        label: Expositions
+        label_singular: Exposition
+        widget: list
+        summary: "{{fields.date}} · {{fields.nom}}"
+        fields:
+          - name: nom
+            label: Nom
+            widget: string
+          - name: date
+            label: Année
+            widget: string
+            hint: >-
+              Garder des GUILLEMETS ("2025"). Un nombre casserait le tri du
+              gabarit (sort . "date" "asc"). C'est une année ou un libellé,
+              pas une date complète.
+          - name: lieu
+            label: Lieu
+            widget: string
+          - name: image
+            label: Visuel
+            widget: image
+            required: false
+            hint: Sans visuel, aucun cadre n'est affiché (comportement voulu).
+
+  # -------------------------------------------------------------------------
+  # Agenda — pour l'instant en LECTURE SEULE. Le contenu est du HTML brut avec
+  # des panneaux <dialog> dupliqués : non modélisable. À ouvrir après cpo-092
+  # (sortir les données vers data/agenda.json + gabarit Hugo).
+  # -------------------------------------------------------------------------
+  - name: agenda
+    label: Agenda (lecture seule pour l'instant)
+    files:
+      - name: agenda
+        label: Page agenda
+        file: /content/agenda/index.md
+        # readonly tant que cpo-092 n'est pas fait : éditer ce HTML casserait
+        # les panneaux, les srcset et les ancres #agenda-panneau-<slug>.
+        fields:
+          - name: title
+            label: Titre
+            widget: string
+          - name: body
+            label: Contenu (HTML — non éditable ici)
+            widget: markdown
+            readonly: true
+            hint: >-
+              Sera remplacé par une saisie de liste quand cpo-092 aura sorti
+              les données vers data/agenda.json.
+
+# Collections volontairement ABSENTES (voir cpo-a83) :
+#  - collection  : générée par tools/import-collection.py (3 779 fichiers)
+#  - data/collection.json : 514 Ko, 92 % du contenu chargé au démarrage
+#  - diaporama   : static/index.html + static/diaporama/, écrits par script
+#  - style.css, layouts/, hugo.toml, tools/ : code
