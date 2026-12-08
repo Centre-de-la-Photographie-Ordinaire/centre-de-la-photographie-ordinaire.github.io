@@ -539,9 +539,6 @@ body {
 @keyframes objet-dialog-in {
   from { opacity: 0; transform: translateY(-0.4rem); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .objet-dialog[open] { animation: none; }
-}
 .objet-dialog-entete {
   display: flex;
   align-items: flex-start;
@@ -1190,10 +1187,6 @@ body {
 }
 /* pendant la rotation, la face cachée ne doit pas transparaître en miroir */
 .mission-pave .mission-face-arriere { backface-visibility: hidden; }
-@media (prefers-reduced-motion: reduce) {
-  .mission-interieur { transition: none; }
-}
-
 /* --- une face ------------------------------------------------------------
    La FACE ARRIÈRE est la seule dans le flux : elle donne sa hauteur à la
    carte, donc tout son texte tient et RIEN ne défile. La face avant est

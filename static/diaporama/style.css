@@ -154,6 +154,3 @@ body.paused #state::before { content: "\275A\275A"; }          /* ❚❚ */
   #logo-tp:hover { background: var(--accent); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #logo-tp, #state { transition: none; }
-}
