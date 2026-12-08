@@ -317,6 +317,27 @@ body {
   display: block;
   border: 2px solid rgba(250, 182, 23, 0.3);
 }
+
+/* --- page d'une exposition (/expositions/<slug>/, cpo-eaa) ----------------
+   Ajoutée avec la migration vers un fichier par exposition. Sans ces règles,
+   l'image débordait de la page sur mobile (mesuré : débordement horizontal
+   à 375 px). Même traitement visuel que .expo-visuel de la liste. */
+.expo-single { max-width: 46rem; }
+.expo-single-titre {
+  font-family: var(--font-titre);
+  letter-spacing: 0.04em;
+  margin: 0 0 0.4rem;
+}
+.expo-single-meta { color: var(--dim); margin: 0 0 1.4rem; }
+.expo-single-texte { margin: 0 0 1.4rem; }
+.expo-single-visuel { margin: 0 0 1.4rem; }
+.expo-single-visuel img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid rgba(250, 182, 23, 0.3);
+}
+.expo-single-retour a { color: var(--accent); }
 @media (max-width: 700px) {
   .expo-layout { grid-template-columns: 1fr; gap: 1.2rem; }
   .expo-fixe { position: static; }

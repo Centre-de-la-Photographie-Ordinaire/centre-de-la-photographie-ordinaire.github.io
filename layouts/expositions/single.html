@@ -1,40 +1,26 @@
 {{ define "main" }}
+{{- /* Page d'UNE exposition (cpo-a3w). La liste est dans list.html.
+
+       Ces pages ne sont pas liées depuis /expositions/ (décision client
+       2026-12-08) : elles sont atteignables par URL directe. Elles restent
+       utiles pour l'édition et pourront être reliées plus tard sans refonte. */ -}}
+{{- $nom := .Params.nom | default .Title -}}
 <main class="main main-large">
-{{ .Content }}
-{{ with .Params.expos }}
-<div class="expo-layout">
-  <aside class="expo-fixe" aria-label="visuel du centre">
-    <img src="{{ "images/expositions/image-fixe-gauche.jpg" | relURL }}"
-         alt="Femme avec du scotch adhésif sur les yeux"
-         width="1600" height="1068" loading="eager">
-    <p class="expo-legende">Dommage !<br>Centre d'art et de photographie, Lectoure</p>
-  </aside>
-  <div class="expo-liste">
-    <ol>
-      {{/* tri par date croissante (2016 → 2026), quel que soit l'ordre du
-           fichier ; à date égale, l'ordre du fichier est conservé. */}}
-      {{ range sort . "date" "asc" }}
-      {{ $nom := .nom }}
-      <li>
-        <details class="expo-item">
-          <summary>
-            <span class="expo-nom">{{ .nom }}</span>
-            <span class="expo-meta">{{ .date }} · {{ .lieu }}</span>
-          </summary>
-          {{/* pas de visuel : on n'émet pas .expo-visuel du tout — sinon le
-               <details> ouvrirait un cadre vide (l'ancien « à compléter » a été
-               retiré sur demande client 2026-11-09). */}}
-          {{ with .image }}
-          <div class="expo-visuel">
-            <img src="{{ relURL . }}" alt="{{ $nom }}" loading="lazy">
-          </div>
-          {{ end }}
-        </details>
-      </li>
-      {{ end }}
-    </ol>
-  </div>
-</div>
-{{ end }}
+  <article class="expo-single">
+    <h1 class="expo-single-titre">{{ $nom }}</h1>
+    <p class="expo-single-meta">{{ .Params.annee }}{{ with .Params.lieu }} · {{ . }}{{ end }}</p>
+
+    {{/* corps Markdown facultatif : le client peut ajouter un texte par exposition */}}
+    {{ with .Content }}<div class="expo-single-texte">{{ . }}</div>{{ end }}
+
+    {{/* pas de visuel : on n'émet aucun cadre (même règle que la liste) */}}
+    {{ with .Params.image }}
+    <div class="expo-single-visuel">
+      <img src="{{ relURL . }}" alt="{{ $nom }}" loading="lazy">
+    </div>
+    {{ end }}
+
+    <p class="expo-single-retour"><a href="{{ "expositions/" | relURL }}">← toutes les expositions</a></p>
+  </article>
 </main>
 {{ end }}

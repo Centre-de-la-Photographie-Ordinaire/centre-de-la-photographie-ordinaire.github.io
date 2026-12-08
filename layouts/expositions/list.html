@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- /* Page d'accueil des expositions : liste les expositions, une par fichier
+       de content/expositions/ (une entrée CMS = une exposition). Le visuel fixe
+       de gauche et sa légende viennent de data/expositions.json : le client les
+       modifie depuis le CMS, ils ne sont plus codés en dur ici (cpo-a3w).
+
+       Décision client 2026-12-08 : PAS de lien depuis cette liste vers les pages
+       /expositions/<slug>/. Les <summary> restent de simples déclencheurs de
+       <details>. Les pages single existent et sont atteignables par URL, mais ne
+       sont pas mises en avant ici. */ -}}
+{{- $d := site.Data.expositions -}}
+<main class="main main-large">
+{{ .Content }}
+<div class="expo-layout">
+  <aside class="expo-fixe" aria-label="visuel du centre">
+    <img src="{{ $d.image_fixe | relURL }}"
+         alt="{{ $d.image_fixe_alt }}"
+         width="1600" height="1068" loading="eager">
+    <p class="expo-legende">{{ $d.legende | safeHTML }}</p>
+  </aside>
+  <div class="expo-liste">
+    <ol>
+      {{/* tri par année croissante (2016 → 2026). À année ÉGALE, on conserve
+           l'ordre historique du fichier d'origine (index.md), qui n'est ni
+           alphabétique ni chronologique : c'est l'ordre validé par le client.
+           Hugo ne peut pas le deviner : il est figé dans le champ "ordre" de chaque
+           fichier (0..22), qui reproduit exactement cet ordre historique.
+           Les nouvelles expositions reçoivent un "ordre" à leur création. */}}
+      {{ range sort .Pages "Params.ordre" "asc" }}
+      {{ $nom := .Params.nom | default .Title }}
+      <li>
+        <details class="expo-item">
+          <summary>
+            <span class="expo-nom">{{ $nom }}</span>
+            <span class="expo-meta">{{ .Params.annee }} · {{ .Params.lieu }}</span>
+          </summary>
+          {{/* pas de visuel : on n'émet pas .expo-visuel du tout — sinon le
+               <details> ouvrirait un cadre vide. */}}
+          {{ with .Params.image }}
+          <div class="expo-visuel">
+            <img src="{{ relURL . }}" alt="{{ $nom }}" loading="lazy">
+          </div>
+          {{ end }}
+        </details>
+      </li>
+      {{ end }}
+    </ol>
+  </div>
+</div>
+</main>
+{{ end }}
