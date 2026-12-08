@@ -4,5 +4,5 @@ nom: "POINT DE RENCONTRE"
 annee: "2021"
 ordre: 4
 lieu: "galerie kloug, Toulouse"
-image: "expositions/2021-point-de-rencontre-galerie-kloug.jpg"
+image: "/images/expositions/2021-point-de-rencontre-galerie-kloug.jpg"
 ---

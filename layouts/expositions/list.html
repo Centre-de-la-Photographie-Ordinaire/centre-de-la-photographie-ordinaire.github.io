@@ -40,7 +40,7 @@
                comme l'exige Sveltia : on rajoute le préfixe ici (cpo-…). */}}
           {{ with .Params.image }}
           <div class="expo-visuel">
-            <img src="{{ printf "images/%s" . | relURL }}" alt="{{ $nom }}" loading="lazy">
+            <img src="{{ . | relURL }}" alt="{{ $nom }}" loading="lazy">
           </div>
           {{ end }}
         </details>

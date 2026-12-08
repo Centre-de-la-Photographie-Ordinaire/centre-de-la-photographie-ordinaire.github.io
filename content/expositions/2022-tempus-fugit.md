@@ -4,5 +4,5 @@ nom: "TEMPUS FUGIT"
 annee: "2022"
 ordre: 7
 lieu: "Festival de foto REVELA'T, Barcelona, Espagne"
-image: "expositions/2022-tempus-fugit-revelat.jpg"
+image: "/images/expositions/2022-tempus-fugit-revelat.jpg"
 ---

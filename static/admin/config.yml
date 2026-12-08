@@ -102,8 +102,10 @@ collections:
         widget: image
         required: false
         hint: >-
-          Chemin RELATIF au dossier des médias (/static/images), donc
-          « expositions/xxxx.jpg » et non « images/expositions/xxxx.jpg ».
+          Le chemin doit commencer par le dossier public (/images), donc
+          « /images/expositions/xxxx.jpg ». C'est ce préfixe qui permet au CMS
+          de retrouver le fichier et d'afficher la vignette : Sveltia retire
+          public_folder de la valeur pour reconstituer le chemin interne.
           Sans visuel, aucun cadre n'est affiché (comportement voulu).
       - name: body
         label: Texte de la page (facultatif)

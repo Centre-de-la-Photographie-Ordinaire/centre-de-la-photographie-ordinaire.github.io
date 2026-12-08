@@ -17,7 +17,7 @@
          Chemin relatif à media_folder (/static/images) : préfixe ajouté ici. */}}
     {{ with .Params.image }}
     <div class="expo-single-visuel">
-      <img src="{{ printf "images/%s" . | relURL }}" alt="{{ $nom }}" loading="lazy">
+      <img src="{{ . | relURL }}" alt="{{ $nom }}" loading="lazy">
     </div>
     {{ end }}
 

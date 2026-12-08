@@ -4,5 +4,5 @@ nom: "C'EST UNE FEMME"
 annee: "2022"
 ordre: 8
 lieu: "galerie kloug"
-image: "expositions/2022-cest-une-femme-galerie-kloug.jpg"
+image: "/images/expositions/2022-cest-une-femme-galerie-kloug.jpg"
 ---
