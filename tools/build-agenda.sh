@@ -13,6 +13,10 @@
 # expositions 2026-2027. Aucun PDF n'est lu ni écrit : le mode ne touche pas
 # à static/images/documents/agenda/.
 #
+# Le mode par défaut prépare aussi les ATELIERS (cpo-7zx.3) : leurs deux PDF
+# sont copiés tels quels dans static/images/documents/agenda/ et leur première
+# page est rendue en vignette/affiche 600 et 1000 px.
+#
 # Pour chaque affiche on produit deux JPEG :
 #   static/images/agenda/<slug>-600.jpg    vignette (rangée et repliée)
 #   static/images/agenda/<slug>-1000.jpg   affiche du panneau modal
@@ -40,12 +44,20 @@ SRC_A2="${1:-/home/alx/org/projects/professional/commundesmortels/page agenda}"
 SRC_ARCHIVES="$FICHIERS/archives affiches"
 SRC_EXPOS="$FICHIERS/6 affiches"
 SRC_MEUBLE="/home/alx/Downloads"
+SRC_ATELIERS="$FICHIERS/pdf_expo"
 
 # slug | fichier image source | fichier pdf source  (affiches A2 de la page)
+# ("C'est une femme" 2026 est terminée : sortie de l'agenda le 14/11/2026,
+#  cpo-7zx.2 — son affiche vit dans les archives, slug archives-cest-une-femme)
 AFFICHES=(
-  "cest-une-femme|affiche c'est une femme qualité optimale.jpg|affiche c'est une femme.pdf"
   "maison-et-jardin|affiche maison et jardin.jpg|affiche maison et jardin.pdf"
   "chien-et-chat|affiche chien et chat.jpg|affiche chien et chat.pdf"
+)
+
+# slug | fichier pdf source  (ateliers : pdf copié + première page en images)
+ATELIERS=(
+  "atelier-gratuit|atelier.pdf"
+  "atelier-bicentenaire|atelier bicentenaire gratuit.pdf"
 )
 
 # dossier | slug | fichier image source  (images seules, pas de PDF)
@@ -125,6 +137,28 @@ if [ "$MODE" = avec-pdf ]; then
     ecrire "$slug" "$jpg" "$SRC_A2"
     cp "$SRC_A2/$pdf" "$DOC/${slug}.pdf"
     printf '  %-34s pdf %s\n' "$slug" "$(du -h "$DOC/${slug}.pdf" | cut -f1)"
+  done
+  # ateliers : le pdf est l'œuvre (copié tel quel) ; la première page sert de
+  # visuel (vignette et affiche du panneau), rendue comme les autres images.
+  echo "== ateliers (pdf + visuels page 1)"
+  for spec in "${ATELIERS[@]}"; do
+    IFS='|' read -r slug pdf <<<"$spec"
+    [ -f "$SRC_ATELIERS/$pdf" ] || { echo "pdf manquant : $SRC_ATELIERS/$pdf" >&2; exit 1; }
+  done
+  for spec in "${ATELIERS[@]}"; do
+    IFS='|' read -r slug pdf <<<"$spec"
+    rm -f "$IMG/${slug}-600.jpg" "$IMG/${slug}-1000.jpg" "$DOC/${slug}.pdf"
+    for w in "${LARGEURS[@]}"; do
+      convert -density 150 "$SRC_ATELIERS/$pdf[0]" -auto-orient -strip \
+        -colorspace sRGB -resize "${w}x>" -sampling-factor 4:2:0 \
+        -quality "$JPEG_Q" -interlace Plane "$IMG/${slug}-${w}.jpg"
+    done
+    cp "$SRC_ATELIERS/$pdf" "$DOC/${slug}.pdf"
+    printf '  %-34s %-32s vignette %6s  panneau %6s  pdf %s\n' \
+      "$slug" "$pdf" \
+      "$(du -h "$IMG/${slug}-600.jpg" | cut -f1)" \
+      "$(du -h "$IMG/${slug}-1000.jpg" | cut -f1)" \
+      "$(du -h "$DOC/${slug}.pdf" | cut -f1)"
   done
   echo "== documents : $DOC ($(du -sh "$DOC" | cut -f1))"
 else

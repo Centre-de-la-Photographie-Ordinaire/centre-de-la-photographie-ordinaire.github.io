@@ -763,8 +763,9 @@ body {
 }
 
 /* --- items « affiche » (expositions) : la vignette garde le format de
-   l'affiche (A2 portrait) au lieu d'un carré rogné ; les ateliers, eux, n'ont
-   que des visuels provisoires et restent carrés. ---------------- */
+   l'affiche (A2 portrait) au lieu d'un carré rogné. Les ateliers y passent
+   aussi depuis cpo-7zx.3 : leur visuel (première page du PDF ou photo) est
+   portrait et rend par la même règle. ---------------- */
 .agenda-item[data-slug] .agenda-image-frame {
   width: 160px;
   height: auto;
@@ -842,6 +843,30 @@ body {
   margin-top: 0;
 }
 .agenda-dialog-telecharger { margin: 0.8rem 0 1.2rem; }
+
+/* --- section « affiches » (cpo-7zx.4) : un bloc unique ouvre le panneau
+   défilant de toutes les affiches passées. Le corps du panneau garde sa
+   largeur (26 rem) ; c'est le défilement vertical qui est plafonné pour que
+   l'en-tête et le bouton de fermeture restent atteignables. */
+.affiches-defile {
+  max-height: 70vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.affiche-passee { margin: 0 0 1.6rem; }
+.affiche-passee img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #000;
+}
+.affiche-passee figcaption {
+  margin-top: 0.45rem;
+  font-family: var(--font-titre);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+.affiche-passee:last-child { margin-bottom: 0; }
 .agenda-dialog-telecharger a {
   display: inline-block;
   font-family: var(--font-titre);

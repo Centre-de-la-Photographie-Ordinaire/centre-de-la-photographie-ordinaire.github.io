@@ -1,7 +1,7 @@
 ---
 title: "Le meuble de tri"
 section: "ateliers"
-ordre: 1
+ordre: 3
 slug: "meuble-de-tri"
 titre: "Le meuble de tri"
 meta: "sur rendez-vous · adhésion"

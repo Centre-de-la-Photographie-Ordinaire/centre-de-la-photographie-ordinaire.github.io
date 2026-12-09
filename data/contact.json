@@ -88,9 +88,9 @@
     "paragraphes": [
      "Centre de la photographie ordinaire, association loi 1901.",
      "54 grande rue Paul Saint-Martin, 32420 Simorre, France.",
-     "Numéro RNA : (à compléter). Numéro SIRET : (à compléter).",
-     "Directeur de la publication : (à compléter).",
-     "Contact : bonjour@centredelaphotographieordinaire.fr — 06 26 82 23 34."
+     "Numéro SIREN : 130 066 343. Numéro RNA : W321007373.",
+     "Directeur de la publication : Jacques Barbier, président de l'association.",
+     "Contact : admin@centredelaphotographieordinaire.fr — 06 26 82 23 34."
     ]
    },
    {
@@ -113,15 +113,16 @@
    {
     "titre": "formulaire de contact",
     "paragraphes": [
-     "Les messages envoyés par le formulaire de la page contact sont transmis par le service Formspree (Formspree, Inc., États-Unis) puis reçus par l'association à l'adresse bonjour@centredelaphotographieordinaire.fr.",
+     "Les messages envoyés par le formulaire de la page contact sont transmis par le service Formspree (Formspree, Inc., États-Unis) puis reçus par l'association à l'adresse admin@centredelaphotographieordinaire.fr.",
      "Le nom, l'adresse e-mail et le message servent uniquement à répondre. Ils ne sont ni revendus ni utilisés pour d'autres envois, et sont supprimés lorsqu'ils n'ont plus d'utilité (échanges terminés, trois ans sans contact).",
-     "Vous pouvez demander la suppression d'un message en écrivant à bonjour@centredelaphotographieordinaire.fr."
+     "Vous pouvez demander la suppression d'un message en écrivant à admin@centredelaphotographieordinaire.fr."
     ]
    },
    {
     "titre": "vos droits",
     "paragraphes": [
-     "Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur les données qui vous concernent (articles 15 à 22 du RGPD). Écrivez à bonjour@centredelaphotographieordinaire.fr : nous répondons sous un mois.",
+     "Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur les données qui vous concernent (articles 15 à 22 du RGPD). Écrivez à admin@centredelaphotographieordinaire.fr : nous répondons sous un mois.",
+     "Pour une réclamation, écrire à admin@centredelaphotographieordinaire.fr.",
      "Si la réponse ne vous satisfait pas, vous pouvez introduire une réclamation auprès de la CNIL (https://www.cnil.fr, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07)."
     ]
    },

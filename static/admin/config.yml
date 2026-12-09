@@ -153,9 +153,10 @@ collections:
   # Agenda — UN item = UN fichier de content/agenda/ (cpo-yt5/v3i/v8t).
   # Rendu par layouts/agenda/list.html + layouts/partials/agenda-item.html.
   #
-  # Les deux sections (expositions à venir / ateliers) sont deux valeurs du
-  # champ « section » : déplacer un item d'une section à l'autre se fait en
-  # changeant ce champ, sans le supprimer ni le recréer.
+  # Les quatre sections de /agenda/ (exposition en cours, expositions à venir,
+  # ateliers et stages, affiches) sont quatre valeurs du champ « section » :
+  # déplacer un item d'une section à l'autre se fait en changeant ce champ,
+  # sans le supprimer ni le recréer.
   #
   # CE QUI RESTE HORS CMS, VOLONTAIREMENT :
   #  - les affiches 600/1000 px (images/agenda/<slug>-600|1000.jpg) et les PDF
@@ -182,14 +183,17 @@ collections:
         label: Section
         widget: select
         options:
+          - { label: Exposition (en cours), value: exposition }
           - { label: Expositions à venir, value: expositions_a_venir }
           - { label: Ateliers et stages, value: ateliers }
-          - { label: Archives, value: archives }
+          - { label: Archives (affiches passées), value: archives }
         hint: >-
           Choisit la rubrique de la page /agenda/. Changer cette valeur déplace
-          l'élément d'une rubrique à l'autre. « Archives » ouvre l'affiche en
-          grand dans un panneau, sans lien de téléchargement ; la période y est
-          facultative (ne pas inventer d'année si l'affiche ne la porte pas).
+          l'élément d'une rubrique à l'autre. « Exposition » est la rubrique en
+          cours (une seule entrée) ; « Archives » alimente le bloc unique
+          « affiches » : le panneau qui s'ouvre défile toutes les affiches
+          passées, sans lien de téléchargement ; la période y est facultative
+          (ne pas inventer d'année si l'affiche ne la porte pas).
       - name: ordre
         label: Ordre dans la section
         widget: number
@@ -258,29 +262,6 @@ collections:
         hint: >-
           Affichée sous la description, en petit. Lien téléphone :
           <a href="tel:+33626822334">06 26 82 23 34</a>.
-
-  # -------------------------------------------------------------------------
-  # Agenda · note de section — le texte « visuels provisoires » au-dessus de la
-  # rubrique ateliers. Rangée dans data/agenda.json, qui ne contient plus que
-  # cette note depuis que les items sont des fichiers (cpo-v8t).
-  # -------------------------------------------------------------------------
-  - name: agenda_note
-    label: Agenda · note de section
-    files:
-      - name: agenda_note
-        label: Note au-dessus des ateliers
-        file: /data/agenda.json
-        format: json
-        fields:
-          - name: ateliers_et_stages_note
-            label: Note au-dessus des ateliers
-            widget: string
-            required: false
-            hint: >-
-              « visuels provisoires pour les ateliers. » tant que les visuels ne
-              sont pas définitifs.
-                  Affichée sous la description, en petit. Lien téléphone :
-                  <a href="tel:+33626822334">06 26 82 23 34</a>.
 
   # -------------------------------------------------------------------------
   # Contact — coordonnées, horaires, position de la carte, endpoint Formspree.
