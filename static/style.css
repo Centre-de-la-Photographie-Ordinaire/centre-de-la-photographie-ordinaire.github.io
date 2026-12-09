@@ -1638,3 +1638,69 @@ body {
   color: var(--accent);
 }
 .erreur-404-sep { color: var(--dim); }
+
+/* ===== consentement à la mesure d'audience (cpo-44g) =====
+   Posé en bas à DROITE : la barre « Entrer » du diaporama occupe le bas à
+   gauche (#bottom-bar, static/diaporama/style.css), les deux ne se croisent
+   pas. z-index au-dessus de #bottom-bar (10) et des <dialog> masqués.
+   Marge de safe-area : les iPhone à encoche ont leur barre gestuelle en bas. */
+.consent-boite {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1rem 1.1rem;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  font-family: var(--font-corps);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.consent-texte { margin: 0 0 0.8rem; }
+.consent-texte a { color: var(--accent); }
+.consent-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+.consent-actions button {
+  font-family: var(--font-titre);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  padding: 0.5em 1em;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  background: none;
+  color: var(--ink);
+}
+.consent-actions .consent-accepter {
+  background: var(--accent);
+  color: #000;
+}
+.consent-actions button:hover { background: var(--ink); color: #000; }
+.consent-actions .consent-accepter:hover { background: var(--ink); border-color: var(--ink); }
+.consent-actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===== section légale de /contact/ (cpo-44g.6) =====
+   Accordéon du site (.acc-item / .acc-contenu) : sur /contact/ il n'y a que
+   ces volets, le mono-ouvert de makeAccordion() ne gêne donc rien.
+   Aéré volontairement : c'est la page où le visiteur vient chercher une
+   réponse précise, pas le texte de présentation. */
+.legale { margin: 1rem 0 3rem; max-width: 46rem; }
+.legale .acc-item summary {
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+.legale .acc-contenu { font-size: 0.9rem; }
+.legale .acc-contenu p { margin: 0 0 0.75rem; }
+.legale-resume {
+  color: var(--dim);
+  font-size: 0.9rem;
+  margin: 0 0 0.6rem;
+}
