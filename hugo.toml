@@ -64,6 +64,10 @@ disableKinds = ["taxonomy", "term"]
 # paramètres du site
 # ---------------------------------------------------------------------------
 [params]
+  # Description du site : reprise par <meta name="description"> et par
+  # og:description / twitter:description (layouts/partials/og.html). Une seule
+  # source, sinon les deux divergent (cpo-rwc).
+  description = "Centre de la photographie ordinaire : la collection « le commun des mortels », 3 000 000 de photographies de famille, 400 thèmes."
   # Formulaire « être prévenu des prochaines parutions » (bas de la page
   # collection). Endpoint Formspree fourni par le client ; pour en changer,
   # remplacer seulement l'identifiant après https://formspree.io/f/.

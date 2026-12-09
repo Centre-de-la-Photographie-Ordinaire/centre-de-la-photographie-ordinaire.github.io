@@ -1,0 +1,40 @@
+{{/*
+  og.html — balises OpenGraph et Twitter Card d'une page.
+
+  Pourquoi un partial : les mêmes balises sont demandées dans <head> par
+  toutes les pages, et og:url doit pointer l'URL de LA page, pas celle de
+  l'accueil. Le contexte attendu est la page Hugo courante.
+
+  La page d'accueil n'utilise PAS ce partial : elle n'est pas rendue par Hugo
+  (static/index.html, écrite à la main). Les balises y sont écrites en dur,
+  et doivent rester alignées avec celles d'ici — même image, mêmes libellés.
+
+  og:image est une URL ABSOLUE : les crawlers ne résolvent pas les chemins
+  relatifs. Elle vient de baseURL, donc de HUGO_BASE_URL dans deploy.yml
+  (domaine www, cf. le commentaire là-bas). L'image est le logo réencadré en
+  1200x630 sur fond de charte (static/images/og-image.jpg, cpo-rwc.1) : le
+  logo d'origine est rogné jusqu'à l'illisible par les recadrages centraux
+  des plateformes.
+*/}}
+{{- $titre := printf "%s · Centre de la photographie ordinaire" .Title -}}
+{{- if .IsHome }}{{ $titre = "Centre de la photographie ordinaire" }}{{ end -}}
+{{- $desc := site.Params.description -}}
+{{- $img := "images/og-image.jpg" | absURL -}}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Centre de la photographie ordinaire" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:title" content="{{ $titre }}" />
+<meta property="og:description" content="{{ $desc }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:image" content="{{ $img }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="Centre de la photographie ordinaire" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ $titre }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+<meta name="twitter:image" content="{{ $img }}" />
+<meta name="twitter:image:alt" content="Centre de la photographie ordinaire" />

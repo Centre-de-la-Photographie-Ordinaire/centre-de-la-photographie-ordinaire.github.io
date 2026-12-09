@@ -5,9 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# unique ligne differenciante entre les deux repos (website-draft vs .github.io)
+# baseURL du build. Doit être le domaine FINAL, pas le domaine technique :
+# toutes les URL absolues du site (og:url, og:image, canonical) en sortent.
+# centre-de-la-photographie-ordinaire.github.io répond 301 vers le www
+# (vérifié 2026-12-09) ; les crawlers sociaux ne suivent pas volontiers les
+# redirections d'images, d'où le www ici.
 env:
-  HUGO_BASE_URL: "https://centre-de-la-photographie-ordinaire.github.io/"
+  HUGO_BASE_URL: "https://www.centredelaphotographieordinaire.fr/"
 
 permissions:
   contents: read
