@@ -7,6 +7,14 @@ title = "Centre de la photographie ordinaire"
 timeZone = "Europe/Paris"
 enableRobustParser = true
 
+# Titres des pages de liste. Hugo les prend dans le nom du dossier ; sans ces
+# réglages il y ajoute une majuscule et un pluriel, d'où un onglet « Agendas »
+# et un menu « Agendas » (constaté le 2026-12-09). Le titre de chaque section
+# est donc écrit dans content/<section>/_index.md plutôt que deviné ici : une
+# règle globale ne peut pas savoir qu'« expositions » est déjà au pluriel.
+capitalizeListTitles = false
+pluralizeListTitles = false
+
 disableKinds = ["taxonomy", "term"]
 
 [markup]
