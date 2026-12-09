@@ -18,6 +18,21 @@
     {{ partial "agenda-item.html" (dict "kind" "atelier" "item" .Params) }}
   {{- end }}
   </div>
+  {{- /* Archives : un item par affiche conservée. Les sources sont des
+         affiches d'expositions passées (d'où le nom de la rubrique) ; elles
+         s'ouvrent en grand dans un panneau, sans lien de téléchargement, et
+         sans période quand l'année n'est pas lisible sur l'affiche. Le titre
+         du H2 vit ici et non dans le Markdown : la page n'est pas éditable
+         en Markdown, elle est rendue par ce gabarit. */ -}}
+  {{- $archives := sort (where .Pages "Params.section" "archives") "Params.ordre" "asc" }}
+  {{- with $archives }}
+  <h2>archives</h2>
+  <div class="agenda-list">
+  {{- range . }}
+    {{ partial "agenda-item.html" (dict "kind" "image" "item" .Params) }}
+  {{- end }}
+  </div>
+  {{- end }}
   {{ partial "dialog-script.html" . }}
 <script>
 /* agenda — les vignettes d'une même section sont mises côte à côte dans une
