@@ -806,6 +806,15 @@ body {
 .agenda-lien:hover { text-decoration: underline; }
 .agenda-telecharger { color: var(--ink); }
 
+/* le titre du panneau garde sa casse : .objet-dialog-titre est en
+   text-transform: lowercase (voulu sur la page objet), mais l'agenda affiche
+   des titres d'exposition (« La Berlue », « PHXTX MATXN ») dont la casse fait
+   partie du nom. */
+.agenda-dialog .objet-dialog-titre,
+.agenda-dialog h2.objet-dialog-titre {
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
 /* panneau d'une affiche : même <dialog> que la page objet, élargi pour une
    affiche portrait (le panneau objet est calé à 300 px) */
 .agenda-dialog {

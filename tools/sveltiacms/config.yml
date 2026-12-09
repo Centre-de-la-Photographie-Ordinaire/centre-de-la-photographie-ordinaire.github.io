@@ -184,9 +184,12 @@ collections:
         options:
           - { label: Expositions à venir, value: expositions_a_venir }
           - { label: Ateliers et stages, value: ateliers }
+          - { label: Archives, value: archives }
         hint: >-
           Choisit la rubrique de la page /agenda/. Changer cette valeur déplace
-          l'élément d'une rubrique à l'autre.
+          l'élément d'une rubrique à l'autre. « Archives » ouvre l'affiche en
+          grand dans un panneau, sans lien de téléchargement ; la période y est
+          facultative (ne pas inventer d'année si l'affiche ne la porte pas).
       - name: ordre
         label: Ordre dans la section
         widget: number
@@ -213,7 +216,9 @@ collections:
         required: false
         hint: >-
           Texte libre, ex. « Du 25 septembre au 14 Novembre 2026 ». Surtout pas
-          une date : les libellés ne sont pas normalisés. Vide pour un atelier.
+          une date : les libellés ne sont pas normalisés. Vide pour un atelier
+          et pour une archive dont l'affiche ne porte pas d'année : on n'en
+          invente pas, le panneau s'affiche alors sans période.
       - name: meta
         label: Précision (ateliers et stages)
         widget: string

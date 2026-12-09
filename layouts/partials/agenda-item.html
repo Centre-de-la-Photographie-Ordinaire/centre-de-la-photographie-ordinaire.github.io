@@ -3,9 +3,16 @@
   (data/agenda.json), dans le balisage exact utilisé par /agenda/ : plus de
   duplication du slug, de l'ancre du panneau, du srcset ni des dimensions.
 
-  Deux formes, selon le type d'item :
+  Trois formes, selon le type d'item :
    - exposition : vignette-déclencheur (bouton) + panneau <dialog> à part ;
-   - atelier    : <details> dépliant, contenu inline.
+   - atelier    : <details> dépliant, contenu inline ;
+   - image      : vignette-déclencheur seule + panneau <dialog> qui montre
+                  l'image en grand, SANS période ni lien PDF. Sert aux entrées
+                  qui n'ont pas d'affiche téléchargeable (archives, nouvelles
+                  expositions 2026-2027, visuel de l'accès au fonds).
+
+                  Une entrée n'a pas de PDF : le lien de téléchargement est
+                  simplement absent ({{ with }}), pas de trou dans le panneau.
 
   Les couples 600/1000 px sont produits par tools/build-agenda.sh. Les
   dimensions sont lues sur le fichier (au lieu d'être codées en dur), pour
@@ -15,7 +22,10 @@
 {{- $kind := .kind -}}
 {{- $rel := relURL "" -}}
 
-{{- if eq $kind "exposition" -}}
+{{- /* « image » : même balisage que « exposition » (vignette + modal), mais
+       le panneau ne montre que l'affiche en grand : pas de pdf, et la période
+       et le texte ne sont rendus que s'ils existent. */ -}}
+{{- if or (eq $kind "exposition") (eq $kind "image") -}}
 {{- $slug := $item.slug -}}
 {{- $vignette := printf "images/agenda/%s-600.jpg" $slug -}}
 {{- $affiche  := printf "images/agenda/%s-1000.jpg" $slug -}}
@@ -23,14 +33,14 @@
 {{- $dimA := partial "img-dims.html" $affiche -}}
 {{- $id := printf "agenda-panneau-%s" $slug -}}
 <div class="agenda-item" data-slug="{{ $slug }}">
-  <button type="button" class="agenda-declencheur" data-dialog="{{ $id }}" aria-expanded="false" aria-controls="{{ $id }}" aria-label="voir l’affiche et le détail de « {{ $item.titre }} »">
+  <button type="button" class="agenda-declencheur" data-dialog="{{ $id }}" aria-expanded="false" aria-controls="{{ $id }}" aria-label="voir {{ if eq $kind "image" }}en grand{{ else }}l’affiche et le détail de{{ end }} « {{ $item.titre }} »">
     <span class="agenda-image-frame">
       <img src="{{ $vignette | relURL }}" srcset="{{ $vignette | relURL }} 600w, {{ $affiche | relURL }} 1000w" sizes="160px"
            alt="{{ $item.alt }}" width="{{ $dimV.w }}" height="{{ $dimV.h }}" loading="lazy" />
     </span>
     <span class="agenda-info">
       <span class="agenda-titre">{{ $item.titre }}</span>
-      <span class="agenda-meta">{{ $item.periode }}</span>
+      <span class="agenda-meta">{{ $item.periode | default $item.meta }}</span>
     </span>
   </button>
 </div>
@@ -41,7 +51,11 @@
     <button type="button" class="objet-dialog-fermer" data-dialog-close aria-label="Fermer">&times;</button>
   </div>
   <div class="objet-dialog-corps">
-    <p class="agenda-dialog-periode">{{ $item.periode }}</p>
+    {{- /* période facultative : les archives n'ont pas toujours d'année
+           lisible, et on n'en invente pas. */ -}}
+    {{- with $item.periode }}
+    <p class="agenda-dialog-periode">{{ . }}</p>
+    {{- end }}
     <img class="agenda-dialog-affiche" src="{{ $affiche | relURL }}" alt="{{ $item.alt }}" width="{{ $dimA.w }}" height="{{ $dimA.h }}" loading="lazy" />
     {{- with $item.pdf }}
     <p class="agenda-dialog-telecharger"><a href="{{ . | relURL }}" download>télécharger l’affiche (PDF)&nbsp;↓</a></p>
@@ -57,7 +71,13 @@
   <summary>
     <div class="agenda-summary">
       <div class="agenda-image-frame">
-        <img src="{{ $item.image | relURL }}" alt="{{ $item.alt }}" loading="lazy" />
+        {{- /* les visuels provisoires d'atelier sont en 600 px (produits par
+               tools/build-agenda.sh --sans-pdf) ; dims depuis le fichier pour
+               l'anti-CLS, comme les affiches. */ -}}
+        {{- $visuel := strings.TrimPrefix "/" ($item.image | default "") -}}
+        {{- $dim := partial "img-dims.html" $visuel -}}
+        <img src="{{ $item.image | relURL }}" alt="{{ $item.alt }}"
+             width="{{ $dim.w }}" height="{{ $dim.h }}" loading="lazy" />
       </div>
       <div class="agenda-info">
         <span class="agenda-titre">{{ $item.titre }}</span>

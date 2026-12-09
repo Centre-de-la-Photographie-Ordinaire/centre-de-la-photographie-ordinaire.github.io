@@ -2,56 +2,138 @@
 # build-agenda.sh — prépare les affiches de la page /agenda/
 #
 #   usage : tools/build-agenda.sh [DOSSIER_SOURCE]
-#   défaut : /home/alx/org/projects/professional/commundesmortels/page agenda
+#           tools/build-agenda.sh --sans-pdf
+#           tools/build-agenda.sh --sans-pdf [DOSSIER_SOURCE]
 #
-# Pour chaque affiche (JPEG 3508 × 4782, imprimée en A2) on produit :
-#   static/images/agenda/<slug>-<largeur>.jpg   vignette + affiche du dialog
-#   static/images/documents/agenda/<slug>.pdf   le PDF téléchargeable
-# et on affiche la liste des fichiers écrits.
+# Sans argument : régénère les trois affiches A2 de la page (avec leur PDF
+# téléchargeable), comme avant.
 #
-# Les sources pèsent 3 à 15 Mo et les PDF jusqu'à ~3 Mo : rien de tout ça ne
-# part tel quel dans une page. La vignette est en 600 px (≈ 40 ko), la version
-# du dialog en 1000 px ; le PDF est copié tel quel (c'est lui que le visiteur
-# télécharge s'il veut tout le détail).
+# --sans-pdf : régénère les IMAGES SEULES des entrées qui n'ont pas d'affiche
+# téléchargeable — les archives (affiches d'anciennes expositions) et les
+# expositions 2026-2027. Aucun PDF n'est lu ni écrit : le mode ne touche pas
+# à static/images/documents/agenda/.
+#
+# Pour chaque affiche on produit deux JPEG :
+#   static/images/agenda/<slug>-600.jpg    vignette (rangée et repliée)
+#   static/images/agenda/<slug>-1000.jpg   affiche du panneau modal
+#
+# Les sources pèsent 2,5 à 41 Mo et les PDF jusqu'à ~3 Mo : rien de tout ça ne
+# part tel quel dans une page. Cible : vignette < 150 ko, panneau < 400 ko.
+#
+# Les deux tables ci-dessous sont la seule liste des entrées. Une source
+# absente fait échouer le script : il ne faut pas qu'une image manquante passe
+# silencieusement (page vide, alt sans image).
 set -euo pipefail
 
-SRC="${1:-/home/alx/org/projects/professional/commundesmortels/page agenda}"
+MODE=avec-pdf
+if [ "${1:-}" = "--sans-pdf" ]; then
+  MODE=sans-pdf
+  shift
+fi
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 IMG="$ROOT/static/images/agenda"
 DOC="$ROOT/static/images/documents/agenda"
 
-# slug | fichier image source | fichier pdf source
+FICHIERS="/home/alx/org/projects/professional/commundesmortels/fichiers"
+SRC_A2="${1:-/home/alx/org/projects/professional/commundesmortels/page agenda}"
+SRC_ARCHIVES="$FICHIERS/archives affiches"
+SRC_EXPOS="$FICHIERS/6 affiches"
+SRC_MEUBLE="/home/alx/Downloads"
+
+# slug | fichier image source | fichier pdf source  (affiches A2 de la page)
 AFFICHES=(
   "cest-une-femme|affiche c'est une femme qualité optimale.jpg|affiche c'est une femme.pdf"
   "maison-et-jardin|affiche maison et jardin.jpg|affiche maison et jardin.pdf"
   "chien-et-chat|affiche chien et chat.jpg|affiche chien et chat.pdf"
 )
 
+# dossier | slug | fichier image source  (images seules, pas de PDF)
+SANS_PDF=(
+  "$SRC_MEUBLE|meuble-de-tri|meuble de tri agenda.jpg"
+  # --- archives : les affiches des expositions passées, atelier Galerie Kloug
+  "$SRC_ARCHIVES|archives-la-berlue|la berlue.jpg"
+  "$SRC_ARCHIVES|archives-cest-une-femme|c'est une femme.jpg"
+  "$SRC_ARCHIVES|archives-coloriage-photographique|coloriage photographique.jpg"
+  "$SRC_ARCHIVES|archives-expo-canine|expo canine.jpg"
+  "$SRC_ARCHIVES|archives-ici-l-ombre|ici l'ombre.jpg"
+  "$SRC_ARCHIVES|archives-photo-maton|photo maton.jpg"
+  "$SRC_ARCHIVES|archives-point-de-rencontre|point de rencontre.jpg"
+  # --- expositions 2026-2027 : affiche_1..3 sont déjà en ligne sous d'autres
+  #     noms (affiche_1 = « C'est une femme »), seules 4, 5 et 6 sont nouvelles
+  "$SRC_EXPOS|a-pied-ou-a-cheval|affiche_4.jpg"
+  "$SRC_EXPOS|dommage|affiche_5.jpg"
+  "$SRC_EXPOS|le-tour-du-monde-en-sous-marin|affiche_6.jpg"
+)
+
 JPEG_Q=82
+# 1000 px suffit pour le panneau : il fait 26 rem de large au maximum.
+LARGEURS=(600 1000)
 
 mkdir -p "$IMG" "$DOC"
-rm -f "$IMG"/*.jpg "$DOC"/*.pdf
 
-for spec in "${AFFICHES[@]}"; do
-  IFS='|' read -r slug jpg pdf <<<"$spec"
+# convertit une source dans les deux largeurs et affiche le poids obtenu
+#
+# La vérification de la source est faite AVANT tout rm : sinon une source
+# absente (machine sans le dossier « page agenda ») effacerait les fichiers
+# déjà en ligne. Constaté en écrivant ce script.
+verifier() {
+  local slug="$1" fichier="$2" src="$3"
+  [ -f "$src/$fichier" ] || { echo "image manquante : $src/$fichier" >&2; exit 1; }
+}
 
-  [ -f "$SRC/$jpg" ] || { echo "image manquante : $SRC/$jpg" >&2; exit 1; }
-  [ -f "$SRC/$pdf" ] || { echo "pdf manquant : $SRC/$pdf" >&2; exit 1; }
+effacer() {
+  local slug="$1"
+  rm -f "$IMG/${slug}-600.jpg" "$IMG/${slug}-1000.jpg" "$DOC/${slug}.pdf"
+}
 
-  for w in 600 1000; do
-    convert "$SRC/$jpg" -auto-orient -strip -resize "${w}x>" \
+ecrire() {
+  local slug="$1" fichier="$2" src="$3"
+  for w in "${LARGEURS[@]}"; do
+    # -colorspace sRGB : plusieurs archives sont en CMJN (affiches imprimées).
+    # En CMJN le JPEG garde 4 plans et un sous-échantillonnage 2x2,1x1,1x1,1x1
+    # que le décodeur de Hugo refuse au build (« unsupported JPEG feature:
+    # luma/chroma subsampling ratio »). La conversion en sRGB règle les deux :
+    # image web correcte ET build qui passe.
+    convert "$src/$fichier" -auto-orient -strip -colorspace sRGB \
+      -resize "${w}x>" \
       -sampling-factor 4:2:0 -quality "$JPEG_Q" -interlace Plane \
       "$IMG/${slug}-${w}.jpg"
   done
-
-  cp "$SRC/$pdf" "$DOC/${slug}.pdf"
-
-  printf '  %-16s %s -> %s (vignette %s, affiche %s, pdf %s)\n' "$slug" \
-    "$jpg" "$pdf" \
+  printf '  %-34s %-32s vignette %6s  panneau %6s\n' \
+    "$slug" "$fichier" \
     "$(du -h "$IMG/${slug}-600.jpg" | cut -f1)" \
-    "$(du -h "$IMG/${slug}-1000.jpg" | cut -f1)" \
-    "$(du -h "$DOC/${slug}.pdf" | cut -f1)"
-done
+    "$(du -h "$IMG/${slug}-1000.jpg" | cut -f1)"
+}
+
+if [ "$MODE" = avec-pdf ]; then
+  # 1. toutes les sources d'abord : aucune suppression avant d'être sûr
+  for spec in "${AFFICHES[@]}"; do
+    IFS='|' read -r slug jpg pdf <<<"$spec"
+    verifier "$slug" "$jpg" "$SRC_A2"
+    [ -f "$SRC_A2/$pdf" ] || { echo "pdf manquant : $SRC_A2/$pdf" >&2; exit 1; }
+  done
+  # 2. puis le nettoyage, explicite, fichier par fichier : un glob effacerait
+  #    des PDF dont la source n'est pas sur cette machine.
+  for spec in "${AFFICHES[@]}"; do
+    IFS='|' read -r slug _ _ <<<"$spec"
+    effacer "$slug"
+  done
+  echo "== affiches A2 (avec PDF)"
+  for spec in "${AFFICHES[@]}"; do
+    IFS='|' read -r slug jpg pdf <<<"$spec"
+    ecrire "$slug" "$jpg" "$SRC_A2"
+    cp "$SRC_A2/$pdf" "$DOC/${slug}.pdf"
+    printf '  %-34s pdf %s\n' "$slug" "$(du -h "$DOC/${slug}.pdf" | cut -f1)"
+  done
+  echo "== documents : $DOC ($(du -sh "$DOC" | cut -f1))"
+else
+  echo "== images seules (sans PDF) — les PDF existants ne sont pas touchés"
+  for spec in "${SANS_PDF[@]}"; do
+    IFS='|' read -r src slug jpg <<<"$spec"
+    verifier "$slug" "$jpg" "$src"
+    ecrire "$slug" "$jpg" "$src"
+  done
+fi
 
 echo "== images : $IMG ($(du -sh "$IMG" | cut -f1))"
-echo "== documents : $DOC ($(du -sh "$DOC" | cut -f1))"
