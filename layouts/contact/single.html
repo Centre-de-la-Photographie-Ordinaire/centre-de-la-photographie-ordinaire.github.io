@@ -160,5 +160,30 @@
 })();
 </script>
 
+{{- /* Section légale (cpo-44g.6) : mentions légales et politique de
+       confidentialité, en bas de page. Le texte vient de data/contact.json
+       (clé « legale ») : l'éditeur le corrige depuis /admin/, on n'écrit pas
+       de prose juridique en dur dans un gabarit.
+       Replié par défaut, accordéon du site (.acc-item, cf. baseof.html) :
+       une seule section ouverte à la fois. */ -}}
+{{- with $c.legale }}
+<h2>{{ .titre }}</h2>
+{{- with .resume }}
+<p class="legale-resume">{{ . }}</p>
+{{- end }}
+<div class="legale">
+  {{- range .blocs }}
+  <details class="acc-item">
+    <summary>{{ .titre }}</summary>
+    <div class="acc-contenu">
+      {{- range .paragraphes }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div>
+  </details>
+  {{- end }}
+</div>
+{{- end }}
+
 </main>
 {{ end }}

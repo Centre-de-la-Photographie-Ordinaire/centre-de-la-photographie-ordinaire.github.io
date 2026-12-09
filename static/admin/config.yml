@@ -364,6 +364,30 @@ collections:
                 hint: >-
                   Ne changer que si le compte change. L'identifiant est la partie
                   après https://formspree.io/f/.
+          - name: legale
+            label: Mentions légales et données personnelles
+            widget: object
+            hint: >-
+              Affiché en bas de la page contact, replié. À tenir à jour si la
+              mesure d'audience change (cpo-44g) : c'est ce texte qui rend le
+              bouton « refuser » crédible.
+            fields:
+              - { name: titre, label: Titre de la section, widget: string }
+              - { name: resume, label: Résumé (une ligne), widget: string, required: false }
+              - name: blocs
+                label: Blocs
+                widget: list
+                summary: '{{fields.titre}}'
+                hint: >-
+                  Un bloc = un volet repliable. Exemples : éditeur du site,
+                  hébergement, mesure d'audience, formulaire de contact, vos
+                  droits, propriété intellectuelle.
+                fields:
+                  - { name: titre, label: Titre du volet, widget: string }
+                  - name: paragraphes
+                    label: Paragraphes
+                    widget: list
+                    field: { name: paragraphe, label: Paragraphe, widget: text }
 
   # -------------------------------------------------------------------------
   # Objet — les textes de la page. Rendu par layouts/objet/single.html ; la

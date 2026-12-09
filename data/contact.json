@@ -78,5 +78,60 @@
  },
  "formulaire": {
   "formspree": "https://formspree.io/f/xoedbqrj"
+ },
+ "legale": {
+  "titre": "mentions légales et données personnelles",
+  "resume": "Éditeur, hébergeur, et ce que le site mesure de votre visite.",
+  "blocs": [
+   {
+    "titre": "éditeur du site",
+    "paragraphes": [
+     "Centre de la photographie ordinaire, association loi 1901.",
+     "54 grande rue Paul Saint-Martin, 32420 Simorre, France.",
+     "Numéro RNA : (à compléter). Numéro SIRET : (à compléter).",
+     "Directeur de la publication : (à compléter).",
+     "Contact : bonjour@centredelaphotographieordinaire.fr — 06 26 82 23 34."
+    ]
+   },
+   {
+    "titre": "hébergement",
+    "paragraphes": [
+     "Le site est hébergé par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis), dans le cadre de son offre publique gratuite.",
+     "Les photographies de la collection sont stockées sur un serveur de l'association (OVH et hébergement Plesk), en Europe."
+    ]
+   },
+   {
+    "titre": "mesure d'audience",
+    "paragraphes": [
+     "Le site utilise Google Analytics 4, mis en œuvre par Google Tag Manager, pour savoir quelles pages sont consultées et combien de personnes viennent. Ce dispositif n'est pas indispensable au fonctionnement du site.",
+     "Aucun cookie de mesure n'est posé avant votre accord. Si vous refusez, la mesure reste désactivée et aucun identifiant ne vous est attribué ; des statistiques agrégées, sans cookie, peuvent malgré tout être calculées par Google.",
+     "Si vous acceptez, Google dépose les cookies _ga et _ga_<identifiant>, conservés 13 mois. Les données de mesure sont conservées 14 mois dans Google Analytics.",
+     "Vous pouvez changer d'avis à tout moment : le bouton de consentement réapparaît sur la page d'accueil tant qu'aucun choix n'a été fait ; pour revenir sur un choix déjà fait, effacez les cookies et données de site de votre navigateur pour ce domaine.",
+     "Google peut transférer ces données hors de l'Union européenne (États-Unis), dans le cadre des clauses contractuelles types de la Commission européenne. Voir la politique de confidentialité de Google : https://policies.google.com/privacy."
+    ]
+   },
+   {
+    "titre": "formulaire de contact",
+    "paragraphes": [
+     "Les messages envoyés par le formulaire de la page contact sont transmis par le service Formspree (Formspree, Inc., États-Unis) puis reçus par l'association à l'adresse bonjour@centredelaphotographieordinaire.fr.",
+     "Le nom, l'adresse e-mail et le message servent uniquement à répondre. Ils ne sont ni revendus ni utilisés pour d'autres envois, et sont supprimés lorsqu'ils n'ont plus d'utilité (échanges terminés, trois ans sans contact).",
+     "Vous pouvez demander la suppression d'un message en écrivant à bonjour@centredelaphotographieordinaire.fr."
+    ]
+   },
+   {
+    "titre": "vos droits",
+    "paragraphes": [
+     "Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur les données qui vous concernent (articles 15 à 22 du RGPD). Écrivez à bonjour@centredelaphotographieordinaire.fr : nous répondons sous un mois.",
+     "Si la réponse ne vous satisfait pas, vous pouvez introduire une réclamation auprès de la CNIL (https://www.cnil.fr, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07)."
+    ]
+   },
+   {
+    "titre": "propriété intellectuelle",
+    "paragraphes": [
+     "Les photographies du fonds sont des documents privés dont les ayants droit restent titulaires. Leur présence sur ce site ne vaut pas autorisation de reproduction : toute réutilisation, y compris pour un usage non commercial, demande un accord écrit de l'association.",
+     "Les textes, la charte graphique et le code du site sont réalisés pour l'association."
+    ]
+   }
+  ]
  }
 }

@@ -22,3 +22,6 @@ tools/sveltiacms/TOKEN.local.md
 
 # Guide éditrice/éditeur privé — identifiants FTP, jamais versionné
 tools/collections/GUIDE-COLLECTIONS.local.md
+
+# Notes privées pour le propriétaire (cpo-44g)
+tools/collections/NOTE-PROPRIETAIRE-*.local.md
