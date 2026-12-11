@@ -17,6 +17,13 @@
 # sont copiés tels quels dans static/images/documents/agenda/ et leur première
 # page est rendue en vignette/affiche 600 et 1000 px.
 #
+# Les visuels d'atelier sont rendus par GHOSTSCRIPT, pas par convert : la
+# première page d'un flyer contient des images CMJN à masque 1 bit, et le
+# décodeur PDF d'ImageMagick les empile en un voile noir (atelier-gratuit
+# sortait à 28 % de pixels noirs, 87 % sur la ligne médiane — cpo-rog.1).
+# gs -sDEVICE=png16m rend la page correctement ; convert ne fait plus que
+# redimensionner et compresser le PNG intermédiaire.
+#
 # Pour chaque affiche on produit deux JPEG :
 #   static/images/agenda/<slug>-600.jpg    vignette (rangée et repliée)
 #   static/images/agenda/<slug>-1000.jpg   affiche du panneau modal
@@ -41,10 +48,26 @@ DOC="$ROOT/static/images/documents/agenda"
 
 FICHIERS="/home/alx/org/projects/professional/commundesmortels/fichiers"
 SRC_A2="${1:-/home/alx/org/projects/professional/commundesmortels/page agenda}"
+# Les visuels/jpg des affiches A2 ont été archivés hors du dossier « page agenda »
+# (seuls y restent des .txt) : sans argument, ce dossier n'est pas une source.
+# On garde la valeur pour le message, mais [ -d ] tranche : absente ou sans les
+# affiches attendues, l'étape A2 est sautée (cpo-rog.1) au lieu de faire échouer
+# tout le script, ateliers compris.
+a2_disponible() {
+  [ -d "$SRC_A2" ] || return 1
+  local spec slug jpg pdf
+  for spec in "${AFFICHES[@]}"; do
+    IFS='|' read -r slug jpg pdf <<<"$spec"
+    [ -f "$SRC_A2/$jpg" ] || return 1
+  done
+  return 0
+}
 SRC_ARCHIVES="$FICHIERS/archives affiches"
 SRC_EXPOS="$FICHIERS/6 affiches"
 SRC_MEUBLE="/home/alx/Downloads"
 SRC_ATELIERS="$FICHIERS/pdf_expo"
+# flyer corrigé de l'atelier gratuit, posé à la racine de $FICHIERS (cpo-rog.1)
+SRC_FLYER_OK="$FICHIERS"
 
 # slug | fichier image source | fichier pdf source  (affiches A2 de la page)
 # ("C'est une femme" 2026 est terminée : sortie de l'agenda le 14/11/2026,
@@ -54,10 +77,13 @@ AFFICHES=(
   "chien-et-chat|affiche chien et chat.jpg|affiche chien et chat.pdf"
 )
 
-# slug | fichier pdf source  (ateliers : pdf copié + première page en images)
+# dossier | slug | fichier pdf source  (ateliers : pdf copié + page 1 en images)
 ATELIERS=(
-  "atelier-gratuit|atelier.pdf"
-  "atelier-bicentenaire|atelier bicentenaire gratuit.pdf"
+  # flyer_ok_atelier.pdf : version corrigée fournie le 2026-12-10, à la racine
+  # de $FICHIERS et non dans pdf_expo (l'ancien atelier.pdf donnait un visuel
+  # noir, cpo-rog.1)
+  "$SRC_FLYER_OK|atelier-gratuit|flyer_ok_atelier.pdf"
+  "$SRC_ATELIERS|atelier-bicentenaire|atelier bicentenaire gratuit.pdf"
 )
 
 # dossier | slug | fichier image source  (images seules, pas de PDF)
@@ -120,40 +146,54 @@ ecrire() {
 
 if [ "$MODE" = avec-pdf ]; then
   # 1. toutes les sources d'abord : aucune suppression avant d'être sûr
-  for spec in "${AFFICHES[@]}"; do
-    IFS='|' read -r slug jpg pdf <<<"$spec"
-    verifier "$slug" "$jpg" "$SRC_A2"
-    [ -f "$SRC_A2/$pdf" ] || { echo "pdf manquant : $SRC_A2/$pdf" >&2; exit 1; }
-  done
+  if a2_disponible; then
+    for spec in "${AFFICHES[@]}"; do
+      IFS='|' read -r slug jpg pdf <<<"$spec"
+      verifier "$slug" "$jpg" "$SRC_A2"
+      [ -f "$SRC_A2/$pdf" ] || { echo "pdf manquant : $SRC_A2/$pdf" >&2; exit 1; }
+    done
+  else
+    echo "!! affiches A2 introuvables dans « $SRC_A2 » : étape A2 sautée, visuels et PDF existants conservés" >&2
+  fi
   # 2. puis le nettoyage, explicite, fichier par fichier : un glob effacerait
   #    des PDF dont la source n'est pas sur cette machine.
+  if a2_disponible; then
   for spec in "${AFFICHES[@]}"; do
     IFS='|' read -r slug _ _ <<<"$spec"
     effacer "$slug"
   done
+  fi
   echo "== affiches A2 (avec PDF)"
+  if a2_disponible; then
   for spec in "${AFFICHES[@]}"; do
     IFS='|' read -r slug jpg pdf <<<"$spec"
     ecrire "$slug" "$jpg" "$SRC_A2"
     cp "$SRC_A2/$pdf" "$DOC/${slug}.pdf"
     printf '  %-34s pdf %s\n' "$slug" "$(du -h "$DOC/${slug}.pdf" | cut -f1)"
   done
+  fi
   # ateliers : le pdf est l'œuvre (copié tel quel) ; la première page sert de
-  # visuel (vignette et affiche du panneau), rendue comme les autres images.
+  # visuel (vignette et affiche du panneau), rendue par ghostscript (voir
+  # l'entête : convert seul sortait un visuel noir).
   echo "== ateliers (pdf + visuels page 1)"
   for spec in "${ATELIERS[@]}"; do
     IFS='|' read -r slug pdf <<<"$spec"
-    [ -f "$SRC_ATELIERS/$pdf" ] || { echo "pdf manquant : $SRC_ATELIERS/$pdf" >&2; exit 1; }
+    IFS='|' read -r d slug pdf <<<"$spec"
+    [ -f "$d/$pdf" ] || { echo "pdf manquant : $d/$pdf" >&2; exit 1; }
   done
   for spec in "${ATELIERS[@]}"; do
-    IFS='|' read -r slug pdf <<<"$spec"
+    IFS='|' read -r d slug pdf <<<"$spec"
     rm -f "$IMG/${slug}-600.jpg" "$IMG/${slug}-1000.jpg" "$DOC/${slug}.pdf"
+    page1="$(mktemp -d)/${slug}-page1.png"
+    gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=png16m -r150 \
+      -dFirstPage=1 -dLastPage=1 -sOutputFile="$page1" "$d/$pdf"
     for w in "${LARGEURS[@]}"; do
-      convert -density 150 "$SRC_ATELIERS/$pdf[0]" -auto-orient -strip \
-        -colorspace sRGB -resize "${w}x>" -sampling-factor 4:2:0 \
-        -quality "$JPEG_Q" -interlace Plane "$IMG/${slug}-${w}.jpg"
+      convert "$page1" -auto-orient -strip -colorspace sRGB -resize "${w}x>" \
+        -sampling-factor 4:2:0 -quality "$JPEG_Q" -interlace Plane \
+        "$IMG/${slug}-${w}.jpg"
     done
-    cp "$SRC_ATELIERS/$pdf" "$DOC/${slug}.pdf"
+    rm -rf "$(dirname "$page1")"
+    cp "$d/$pdf" "$DOC/${slug}.pdf"
     printf '  %-34s %-32s vignette %6s  panneau %6s  pdf %s\n' \
       "$slug" "$pdf" \
       "$(du -h "$IMG/${slug}-600.jpg" | cut -f1)" \
